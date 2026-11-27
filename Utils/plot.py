@@ -72,10 +72,50 @@ def test_logger(log_file ):
             folder="Vision"
         )
 
+    if kind_of_test == "kinematics":
 
-        
-    
-    
+        elapsed_time = data["elapsed"]
+        test_number = data["test_number"]
+        pose_error = data["pose_error"]
+        orientation_error = data["orientation_error"]
+        position_solution = data["position_solution"].apply(eval)
+        target_orientation = data["target_orientation"].apply(eval)
+        target_position = data["target_position"].apply(eval)
+
+        plot(
+            title="Elapsed Time vs Test Number",
+            x=test_number,
+            y=elapsed_time,
+            xlabel="Test Number",
+            ylabel="Elapsed Time (s)",
+            folder="Kinematics"
+        )
+
+        plot(
+            title="Pose Error vs Test Number",
+            x=test_number,
+            y=pose_error,
+            xlabel="Test Number",
+            ylabel="Pose Error (m)",
+            folder="Kinematics"
+        )
+
+        plot(
+            title="Orientation Error vs Test Number",
+            x=test_number,
+            y=orientation_error,
+            xlabel="Test Number",
+            ylabel="Orientation Error (rad)",
+            folder="Kinematics"
+        )
+
+        plot_3d_positions(
+            title="Position Solution vs Test Number",
+            iterations=test_number,
+            positions=position_solution,
+            actual_positions=target_position,
+            folder="Kinematics"
+        )
 
 def plot(title, x, y, xlabel, ylabel,folder=None):
     plt.figure(figsize=(12, 8))
@@ -116,8 +156,11 @@ def plot_3d_positions(title,iterations, positions, actual_positions,folder=None)
     plt.ylabel("Position (m)")
     plt.legend()
     plt.grid()
+
     if folder:
         plt.savefig(f"Media/Test/{folder}/{title}.png")
+    
     else:
         plt.savefig(f"Media/Test/{title}.png")
+
     plt.show()

@@ -1,6 +1,6 @@
 import numpy as np
 from Movement import kinematics
-from Utils import logger, utils
+from Utils import logger, plot, utils
 
 def test_kinematics(number_of_tests=10):
     """
@@ -77,4 +77,4 @@ def test_kinematics(number_of_tests=10):
 
     log.close()
     print("Simulation ended. Generating plots...")
-    logger.test_logger(log.file.name, succesful_tests=success_count, kind='kinematics')
+    plot.test_logger(log.file.name )

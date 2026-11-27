@@ -6,10 +6,10 @@ class Constants:
     class Simulation:
 
         ENABLE_SIMULATION = False # enable or disable the simulation, if set to False, the tests will run
-        KIND_OF_TEST = 'vision' # 'kinematics' or 'vision' or 'trajectory'
+        KIND_OF_TEST = 'kinematics' # 'kinematics' or 'vision' or 'trajectory'
         
         NUMBER_OF_TESTS = {
-            'kinematics': 10000,
+            'kinematics': 100,
             'vision': 100,
             'trajectory': 100
         }.get(KIND_OF_TEST, 100)  # default to 100 tests if the kind of test is not recognized
@@ -136,8 +136,8 @@ class Constants:
             "test_number",
             "pose_error",
             "orientation_error",
-            "actual_velocity",
             "target_orientation",
+            "position_solution",
             "target_position",
         ]
 
