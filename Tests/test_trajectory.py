@@ -1,7 +1,7 @@
 
 import numpy as np
 from Movement import trajectory
-from Utils import logger
+from Utils import logger, plot
 import constants
 
 def test_trajectory(number_of_tests=100):
@@ -25,14 +25,14 @@ def test_trajectory(number_of_tests=100):
         # print(traj) 
         log.log_tests(
             any1=i,
-            any2=q_start,
-            any3=q_goal,
+            any2=q_start.tolist(),
+            any3=q_goal.tolist(),
             any4=([point["time"] for point in traj]), # position error
             any5=([point["velocities"].tolist() for point in traj]), # actual velocity 
             any6=([point["accelerations"].tolist() for point in traj]) # additional info
         )
         print(f"Test {i+1}/{number_of_tests} completed.")
     log.close()
-    logger.test_logger(log.file.name, kind='trajectory', succesful_tests=number_of_tests)
+    plot.test_logger(log.file.name)
 
                 

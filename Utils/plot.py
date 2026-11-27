@@ -117,6 +117,44 @@ def test_logger(log_file ):
             folder="Kinematics"
         )
 
+    if kind_of_test == "trajectory":
+
+        elapsed_time = data["elapsed"]
+        test_number = data["test_number"]
+        q_current = np.stack(data['q_current'].apply(ast.literal_eval).to_numpy())
+        q_goal = np.stack(data["q_goal"].apply(ast.literal_eval).to_numpy())
+        time_passed = data["time_passed"]
+        velocities = data["velocities"].apply(eval)
+        accelerations = data["accelerations"].apply(eval)
+
+        plot(
+            title="Elapsed Time vs Test Number",
+            x=test_number,
+            y=elapsed_time,
+            xlabel="Test Number",
+            ylabel="Elapsed Time (s)",
+            folder="Trajectory"
+        )
+
+        for joint_index in range(7):  # Assuming 7 joints
+            plot(
+                title=f"Joint {joint_index + 1} Current Position vs Test Number",
+                x=test_number,
+                y=q_current[:, joint_index],
+                xlabel="Test Number",
+                ylabel=f"Joint {joint_index + 1} Current Position (rad)",
+                folder="Trajectory/q_current"
+            )
+
+            plot(
+                title=f"Joint {joint_index + 1} Goal Position vs Test Number",
+                x=test_number,
+                y=q_goal[:, joint_index],
+                xlabel="Test Number",
+                ylabel=f"Joint {joint_index + 1} Goal Position (rad)",
+                folder="Trajectory/q_goal"
+            )
+
 def plot(title, x, y, xlabel, ylabel,folder=None):
     plt.figure(figsize=(12, 8))
     plt.plot(x, y)
