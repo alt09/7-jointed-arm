@@ -3,7 +3,7 @@ import pybullet as p
 import pybullet_data
 from Movement import dodge
 from Vision import opencv
-from Utils import logger
+from Utils import logger,plot
 
 def test_vision(number_of_tests=8):
     """
@@ -93,6 +93,7 @@ def test_vision(number_of_tests=8):
                 # print("last_q_solution:", last_q_solution)
                 p.removeBody(r2d2_id)
                 print("last_target_position:", last_target_position.tolist() if last_target_position is not None else None)
+                can_see.pop() if can_see else None
                 can_see.append(True)
 
                 error = np.linalg.norm(np.array(last_target_position.tolist()) - np.array([j-size/2, i+7, k-size/2])) if last_target_position is not None else None
@@ -110,6 +111,5 @@ def test_vision(number_of_tests=8):
                 if last_target_position is None:
                     can_see[-1] = False
     print(f"Total Successes: {sum(can_see)}/{number_of_tests}, {size}")
-
     log.close()
-    logger.test_logger(log.file.name, succesful_tests=sum(can_see), kind='vision')
+    plot.test_logger(log.file.name)
