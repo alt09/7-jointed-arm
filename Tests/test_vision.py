@@ -34,9 +34,6 @@ def test_vision(number_of_tests=8):
                 print(f"Placing sphere at ({j-size/2}, {i+7}, {k-size/2}), test {iterations + 1}/{number_of_tests}")
                 p.stepSimulation()
 
-                
-                
-
                 viewMatrix1 = p.computeViewMatrixFromYawPitchRoll(
                     cameraTargetPosition = [0.5,0.6,0
                         ],
@@ -59,23 +56,6 @@ def test_vision(number_of_tests=8):
                     upAxisIndex = 2
                 )
                 cam_info =opencv.get_info_from_camera_image(endeffector_info=None, viewMatrix1=viewMatrix1, viewMatrix2=viewMatrix2)
-                line_id = p.addUserDebugLine(
-                            lineFromXYZ = opencv.camera_pose_from_view_matrix(viewMatrix1)[0].tolist(),
-                            lineToXYZ = [1, 0, 0],
-                            lineColorRGB = [1, 0, 0],
-                            lineWidth = 1,
-                            # lifeTime = 0.1,  # line will be visible for 0.1 seconds                
-                            physicsClientId = 0
-                        )
-                line2_id = p.addUserDebugLine(
-                            lineFromXYZ = opencv.camera_pose_from_view_matrix(viewMatrix2)[0].tolist(),
-                            lineToXYZ = [1, 0, 0],
-                            lineColorRGB = [0, 1, 0],
-                            lineWidth = 1,
-                            # lifeTime = 0.1,  # line will be visible for 0.1 seconds                
-                            physicsClientId = 0
-                        )
-                            # Go near a target by 2 m
                 
                 last_target_position = None
                 last_q_solution, last_target_position,_,is_seeing = dodge.close_to_target(

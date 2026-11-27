@@ -24,23 +24,35 @@ class RobotLogger:
             "%Y-%m-%d_%H-%M-%S"
         )
 
-        self.file = open(
-            os.path.join(
-                log_dir, f"canadarm3_{timestamp}.csv"
-            ),
-            "w",
-            newline=""
-        )
-
-        self.writer = csv.writer(self.file)
 
         if Constants.Simulation.ENABLE_SIMULATION:
+
+            self.file = open(
+                os.path.join(
+                    log_dir, f"canadarm3_{timestamp}.csv"
+                ),
+                "w",
+                newline=""
+            )
+
+            self.writer = csv.writer(self.file)
 
             self.writer.writerow(
                 Constants.logger.REAL_SIM_COLUMS
             )
 
         else:
+
+            self.file = open(
+                os.path.join(
+                    log_dir, f"{Constants.Simulation.KIND_OF_TEST}_test.csv"
+                ),
+                "w",
+                newline=""
+            )
+
+            self.writer = csv.writer(self.file)
+
 
             columns = { 
                 'kinematics': Constants.logger.KINEMATICS_TEST_COLUMS,
