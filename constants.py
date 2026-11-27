@@ -7,12 +7,12 @@ class Constants:
 
         ENABLE_SIMULATION = True # enable or disable the simulation, if set to False, the tests will run
         KIND_OF_TEST = 'vision' # 'kinematics' or 'vision' or 'trajectory'
-        if KIND_OF_TEST == 'kinematics':
-            NUMBER_OF_TESTS = 10000
-        elif KIND_OF_TEST == 'vision':
-            NUMBER_OF_TESTS = 100
-        else:
-            NUMBER_OF_TESTS = 100 # default to 10 tests if the kind of test is not recognized
+        
+        NUMBER_OF_TESTS = {
+            'kinematics': 10000,
+            'vision': 100,
+            'trajectory': 100
+        }.get(KIND_OF_TEST, 100)  # default to 100 tests if the kind of test is not recognized
 
     class Camera:
 
@@ -97,3 +97,48 @@ class Constants:
         NATURAL_FREQUENCY = 4.0 / (DAMPING_RATIO * DESIRED_SETTLING_TIME) # Natural frequency for the end effector's motion to the target position
 
         DT = 1.0 / 240.0  # Simulation time step
+
+    class logger:
+
+        REAL_SIM_COLUMS = [
+            "time",
+            "joint",
+            "desired_position",
+            "actual_position",
+            "position_error",
+            "actual_velocity",
+            "additional_info",
+            "target_position"
+        ]
+
+
+        VISION_TEST_COLUMS = [
+            "elapsed",
+            "iterations",
+            "target_position",
+            "error",
+            "distance",
+            "can_see",
+            "actual_target_position"
+        ]
+
+        TRAJECTORY_TEST_COLUMS = [
+            "elapsed",
+            "test_number",
+            "q_current",
+            "q_goal",
+            "time_passed",
+            "velocities",
+            "accelerations"
+        ]
+
+        KINEMATICS_TEST_COLUMS = [
+            "elapsed",
+            "test_number",
+            "pose_error",
+            "orientation_error",
+            "actual_velocity",
+            "target_orientation",
+            "target_position",
+        ]
+
