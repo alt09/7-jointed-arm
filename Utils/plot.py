@@ -6,7 +6,7 @@ import numpy as np
 
 import constants
 
-def test_logger(log_file ):
+def test_logger(log_file):
     """
     Plots the joint data from the log file.
     and generates plots for position, error, and joint data.
@@ -71,7 +71,19 @@ def test_logger(log_file ):
             ylabel="Error (m)",
             folder="Vision"
         )
+        plot_statistics(
+            title="Vision Test Statistics(tests)",
+            labels=["Successful Tests", "Failed Tests"],
+            values=[len(data[data["can_see"] == True]), len(data[data["can_see"] == False])],
+            folder="Vision"
+        )
 
+        plot_statistics(
+            title="Vision Test Statistics(error)",
+            labels=["best_error", "worst_error", "average_error"],
+            values=[error.min(), error.max(), error.mean()],
+            folder="Vision"
+        )
     if kind_of_test == "kinematics":
 
         elapsed_time = data["elapsed"]
@@ -155,6 +167,7 @@ def test_logger(log_file ):
                 folder="Trajectory/q_goal"
             )
 
+
 def plot(title, x, y, xlabel, ylabel,folder=None):
     plt.figure(figsize=(12, 8))
     plt.plot(x, y)
@@ -201,4 +214,17 @@ def plot_3d_positions(title,iterations, positions, actual_positions,folder=None)
     else:
         plt.savefig(f"Media/Test/{title}.png")
 
+    plt.show()
+
+def plot_statistics(title, labels, values, folder=None):
+    plt.figure(figsize=(12, 8))
+    plt.bar(labels, values)
+    plt.title(title)
+    plt.xlabel("Metrics")
+    plt.ylabel("Values")
+    plt.grid()
+    if folder:
+        plt.savefig(f"Media/Test/{folder}/statistics/{title}.png")
+    else:
+        plt.savefig(f"Media/Test/{title}.png")
     plt.show()
