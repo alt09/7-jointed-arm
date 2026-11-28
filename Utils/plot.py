@@ -179,7 +179,28 @@ def test_logger(log_file):
                 ylabel=f"Joint {joint_index + 1} Goal Position (rad)",
                 folder="Trajectory/q_goal"
             )
+        
+        plot_statistics(
+            title="Trajectory Test Statistics (Time Passed)",
+            labels=["min(Time Passed)", "max(Time Passed)"],
+            values=[float((time_passed[time_passed.idxmin()]).strip(']').split(',')[-1]),
+                    float((time_passed[time_passed.idxmax()]).strip(']').split(',')[-1])],
+            folder="Trajectory"
+        )
 
+        plot_statistics(
+            title="Trajectory Test mean(Velocities)",
+            labels=[f"Joint {i + 1}" for i in range(7)],
+            values=[np.mean([vel[i] for vel in velocities]) for i in range(7)],
+            folder="Trajectory"
+        )
+
+        plot_statistics(
+            title="Trajectory Test mean(Accelerations)",
+            labels=[f"Joint {i + 1}" for i in range(7)],
+            values=[np.mean([acc[i] for acc in accelerations]) for i in range(7)],
+            folder="Trajectory"
+        )
 
 def plot(title, x, y, xlabel, ylabel,folder=None):
     plt.figure(figsize=(12, 8))
