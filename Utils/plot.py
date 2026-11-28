@@ -210,10 +210,13 @@ def plot(title, x, y, xlabel, ylabel,folder=None):
     plt.ylabel(ylabel)
     plt.legend()
     plt.grid()
+
     if folder:
         plt.savefig(f"Media/Test/{folder}/{title}.png")
+
     else:
         plt.savefig(f"Media/Test/{title}.png")
+        
     plt.show()
 
 def plot_3d_positions(title,iterations, positions, actual_positions,folder=None):
