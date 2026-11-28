@@ -91,7 +91,6 @@ def test_logger(log_file):
         pose_error = data["pose_error"]
         orientation_error = data["orientation_error"]
         position_solution = data["position_solution"].apply(eval)
-        target_orientation = data["target_orientation"].apply(eval)
         target_position = data["target_position"].apply(eval)
 
         plot(
@@ -128,6 +127,20 @@ def test_logger(log_file):
             actual_positions=target_position,
             folder="Kinematics"
         )
+
+        plot_statistics(
+            title="Kinematics Test Statistics(Pose Error)",
+            labels=["best_pose_error", "worst_pose_error", "average_pose_error"],
+            values=[pose_error.min(), pose_error.max(), pose_error.mean()],
+            folder="Kinematics"
+        )
+        plot_statistics(
+            title="Kinematics Test Statistics(Orientation Error)",
+            labels=["best_orientation_error", "worst_orientation_error", "average_orientation_error"],
+            values=[orientation_error.min(), orientation_error.max(), orientation_error.mean()],
+            folder="Kinematics"
+        )
+
 
     if kind_of_test == "trajectory":
 
@@ -223,8 +236,11 @@ def plot_statistics(title, labels, values, folder=None):
     plt.xlabel("Metrics")
     plt.ylabel("Values")
     plt.grid()
+
     if folder:
         plt.savefig(f"Media/Test/{folder}/statistics/{title}.png")
+
     else:
         plt.savefig(f"Media/Test/{title}.png")
+    
     plt.show()
