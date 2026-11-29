@@ -6,7 +6,7 @@ class Constants:
     class Simulation:
         SEED = 56  # Default seed value (because of luffy)
         ENABLE_SIMULATION = False # enable or disable the simulation, if set to False, the tests will run
-        KIND_OF_TEST = 'kinematics' # 'kinematics' or 'vision' or 'trajectory'
+        KIND_OF_TEST = 'trajectory' # 'kinematics' or 'vision' or 'trajectory'
         
         NUMBER_OF_TESTS = {
             'kinematics': 100,

@@ -18,8 +18,8 @@ def test_kinematics(number_of_tests=10):
 
     if rng == "":
         rng = Constants.Simulation.SEED  
-    rng = int(rng)
 
+    rng = int(rng)
     seed = np.random.default_rng(rng)
 
     for i in range(number_of_tests):
