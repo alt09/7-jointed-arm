@@ -4,7 +4,7 @@ import pybullet_data
 import constants
 from Movement import kinematics, dodge, robot_controller, trajectory
 from Vision import opencv
-from Utils import logger, utils
+from Utils import logger, plot, utils
 
 
 def sim():
@@ -129,7 +129,7 @@ def sim():
                         actual_velocity=actual_velocity,
                         additional_info=robot_controller.get_end_effector_state(arm_id)[0],  # Log the end effector position as additional info
                         target_position=last_target_position.tolist() if last_target_position is None else robot_controller.get_end_effector_state(arm_id)[0],  # Log the last known target position or the end effector position if no target is known
-                        end_time=10000.0  # Stop logging after 10 seconds 
+                        end_time=5.0  # Stop logging after 10 seconds 
                     )
 
     finally:  
@@ -137,4 +137,4 @@ def sim():
         # Close the logger and plot the joint data
         log.close()
         print("Simulation ended. Generating plots...")
-        logger.plot_joint_data(log.file.name) # TODO: change this to plot  not logger 
+        plot.plot_joint_data(log.file.name) # TODO: change this to plot  not logger 
