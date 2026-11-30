@@ -137,4 +137,4 @@ def sim():
         # Close the logger and plot the joint data
         log.close()
         print("Simulation ended. Generating plots...")
-        logger.plot_joint_data(log.file.name)
+        logger.plot_joint_data(log.file.name) # TODO: change this to plot  not logger 

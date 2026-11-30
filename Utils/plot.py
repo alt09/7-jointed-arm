@@ -71,10 +71,11 @@ def test_logger(log_file):
             ylabel="Error (m)",
             folder="Vision"
         )
+
         plot_statistics(
             title="Vision Test Statistics(tests)",
             labels=["Successful Tests", "Failed Tests"],
-            values=[len(data[data["can_see"] == True]), len(data[data["can_see"] == False])],
+            values=[len(data[data["error"] < 0.1]), len(data[data["error"] >= 0.1])],
             folder="Vision"
         )
 
