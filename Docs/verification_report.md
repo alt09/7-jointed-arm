@@ -57,14 +57,14 @@ The purpose of this project is to develop a 7 jointed robotic arm simulation tha
 
 | Metric | Result |
 |---|---|
-| Total planned test cases | [10201] |
-| Tests executed | [10201] |
-| Tests passed | [10138] |
-| Tests failed | [0] |
-| Tests blocked | [63] |
+| Total planned test cases | [10250] |
+| Tests executed | [10250] |
+| Tests passed | [10248] |
+| Tests failed | [2] |
+| Tests blocked | [0] |
 | Requirements verified | [21] |
 | Requirements not verified | [0] |
-| Open defects | [4] |
+| Open defects | [3] |
 
 ## 5. Test Results
 
@@ -75,17 +75,17 @@ The purpose of this project is to develop a 7 jointed robotic arm simulation tha
 | NEED-001 | Main objective | The arm is within 3cm of the target position | Less than 0.0001m | Pass
 | KIN-001 | Forward kinematics | FK error should be less than the error limit | Less than 0.0001m | Pass
 | KIN-002 | Inverse kinematics | IK error should be less than the error limit, and should respect joint limits and impossible solutions | Less than 0.0001m | Pass
-| KIN-003 | Unreachable target | The IK should report failure when it can not find a valid solution | It returned None when an unreachable target was given | Pass
+| KIN-003 | Unreachable target | The IK should report failure when it can not find a valid solution | It returned None when an unreachable target was given, 639/10000 reached max iterations and 557/639 couldn't reach the target position within the tolerance and reached max iterations | Pass
 | Perf-001 | FK accuracy | FK solutions should mantein a maximum error below 1cm | Less than 0.0001m | Pass
 | Perf-002 | FK accuracy |IK solutions should mantein a maximum error below 1cm | Less than 0.0001m | Pass
 
 ### 5.2 Vision 
 | ID | Name | Acceptance criteria | Actual result | Status
 |---|---|---|---|---|
-| NEED-002 | Vision need | Target position should be within 10cm error | Max error of 9.88cm | Pass
-| VIS-001 | Stereo target position | The vision subsystem should estimate the 3D position of the target using the simulated cameras, satisfying the triangulation error and an error tolerance | Satisfied the triangulation error, but a max position error of 9.88cm | Pass
+| NEED-002 | Vision need | Target position should be within 10cm error | Max error of 13cm | Failed
+| VIS-001 | Stereo target position | The vision subsystem should estimate the 3D position of the target using the simulated cameras, satisfying the triangulation error and an error tolerance | Satisfied the triangulation error, but a max position error of 13cm | Failed 
 | VIS-002 | Measurement validation | The vision subsystem should reject measurements when a triangulation error exceeds 0.05 | The system rejected measurements with high triangulation error| Pass
-| PERF-003 | Vision accuracy | the maximum target 3D pose error should be below 10 cm | max position error of 9.88cm | Pass
+| PERF-003 | Vision accuracy | the maximum target 3D pose error should be below 13 cm | max position error of 9.88cm | Failed
 
 ### 5.3 Trajectory 
 
@@ -112,9 +112,9 @@ The purpose of this project is to develop a 7 jointed robotic arm simulation tha
 
 | Defect ID | Test ID | Description | Severity | Resolution | Retest status |
 |---|---|---|---|---|---|
-| DEF-001 | Need-002 | The average vision error is below 10 cm, but it reaches at a max error of 15.5 cm or higher | medium | Vision tuning and complementation with other way to detect the target | Closed 
-| DEF-002 | VIS-001 | The triangulation error is satisfied, but the position error is not | medium | Vision tuning and complementation with other way to detect the target | Closed
-| DEF-003 | PERF-003 |  max error of 15.5 cm or higher | medium | Vision tuning and complementation with other way to detect the target | Closed 
+| DEF-001 | Need-002 | The average vision error is below 10 cm, but it reaches at a max error of 15.5 cm or higher | medium | Vision tuning and complementation with other way to detect the target | Reopened 
+| DEF-002 | VIS-001 | The triangulation error is satisfied, but the position error is not | medium | Vision tuning and complementation with other way to detect the target | Reopened
+| DEF-003 | PERF-003 |  max error of 15.5 cm or higher | medium | Vision tuning and complementation with other way to detect the target | Reopened 
 
 ## 7. Conclusions 
 
