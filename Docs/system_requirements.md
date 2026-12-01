@@ -114,7 +114,7 @@ Each system requirement is linked to one or more verification procedures and ann
 
 A requirement shall be marked **Pass** only after its defined acceptance criteria have been evaluated
 
-Failed or incomplete tests shall be documented with their limitations and current status in the notes and marked as **Failed**.
+Failed or incomplete tests shall be documented with their limitations and current status in the notes and marked as **Fail**.
 
 **Not Run** Verification has not been executed
 
