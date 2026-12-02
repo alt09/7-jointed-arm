@@ -117,7 +117,7 @@ def follow_trajectory(arm_id, trajectory):
         trajectory (list): A list of dictionaries containing time, positions, velocities, and accelerations for each time step.
     """
     for sample in trajectory:
-
+        
         # Extract the desired joint positions and velocities from the trajectory sample
         q_desired = np.array(sample["positions"])
         qdot_desired = np.array(sample["velocities"])
@@ -126,6 +126,7 @@ def follow_trajectory(arm_id, trajectory):
 
         # Get the current joint positions and velocities from the simulation
         for joint in range(7):
+            p.stepSimulation()
 
             state = p.getJointState(arm_id, joint)
             qdot_current.append(state[1])  # joint velocity

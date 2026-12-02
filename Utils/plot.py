@@ -64,7 +64,7 @@ def plot_joint_data(log_file):
         )
 
         plot(
-            title=f"Joint {joint_index + 1} Desired vs Actual Position",
+            title=f"Joint {joint_index + 1} Desired Position",
             x=joint_data["time"],
             y=joint_data["desired_position"],
             xlabel="Time (s)",

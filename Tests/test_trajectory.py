@@ -18,6 +18,8 @@ def test_trajectory(number_of_tests=100):
     seed = np.random.default_rng(rng)
 
     for i in range(number_of_tests):
+
+        failed = False  # Flag to track if the current test has failed
         # Define the start and goal joint positions for the trajectory
         q_start = seed.uniform(low=-np.pi, high=np.pi, size=7)  # Random start positions for 7 joints
         q_goal = seed.uniform(low=-np.pi, high=np.pi, size=7)  # Random goal positions for 7 joints
@@ -38,20 +40,24 @@ def test_trajectory(number_of_tests=100):
 
             if max_velocities[j] > constants.Constants.Robot.JOINT_MAX_VELOCITY[j]:
                 print(f"Warning: Joint {j + 1} exceeded max velocity. Max velocity: {max_velocities[j]}, Allowed: {constants.Constants.Robot.JOINT_MAX_VELOCITY[j]}")
+                failed = True
                 failed_count += 1
                 continue
 
             if max_accelerations[j] > constants.Constants.Robot.JOINT_MAX_ACCELERATION[j]:
                 failed_count += 1
+                failed = True
                 print(f"Warning: Joint {j + 1} exceeded max acceleration. Max acceleration: {max_accelerations[j]}, Allowed: {constants.Constants.Robot.JOINT_MAX_ACCELERATION[j]}")
                 continue
 
             if np.any(np.abs(q_goal - traj[-1]["positions"]) > 1e-3):
                 failed_count += 1
+                failed = True
                 print(f"Warning: Final position does not match goal position for test {i + 1}. Expected: {q_goal}, Got: {traj[-1]['positions']}")
                 continue
 
-        success_count += 1
+        if not failed:
+            success_count += 1 
 
         log.log_tests(
             any1=i,

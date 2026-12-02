@@ -91,12 +91,6 @@ class RobotLogger:
 
         error = desired_position - actual_position
 
-        # If an end_time is specified and the elapsed time exceeds it, stop logging and close the file
-        if end_time is not None and elapsed > end_time:
-
-            print(f"Logging stopped after {end_time} seconds.")
-            self.close()
-
         # Log the joint data to the CSV file
         self.writer.writerow([
             elapsed,
@@ -108,6 +102,12 @@ class RobotLogger:
             additional_info,
             target_position
         ])
+        
+        # If an end_time is specified and the elapsed time exceeds it, stop logging and close the file
+        if end_time is not None and elapsed > end_time:
+
+            print(f"Logging stopped after {end_time} seconds.")
+            self.close()
 
     def log_tests(  
         self,

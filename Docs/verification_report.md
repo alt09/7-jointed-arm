@@ -50,7 +50,7 @@ The purpose of this project is to develop a 7 jointed robotic arm simulation tha
 | Configuration | Version |
 |---|---|
 | Python | 3.14.0 |
-| Git commit number and branch | Feat#4-systems-engineering : commit #108 | 
+| Git commit number and branch | Feat #12: commit #127 | 
 | OS | Windows 11 Home | 25H2 |
 
 ## 4. Verification Summary
@@ -82,10 +82,10 @@ The purpose of this project is to develop a 7 jointed robotic arm simulation tha
 ### 5.2 Vision 
 | ID | Name | Acceptance criteria | Actual result | Status
 |---|---|---|---|---|
-| NEED-002 | Vision need | Target position should be within 10cm error | Max error of 13cm | Failed
-| VIS-001 | Stereo target position | The vision subsystem should estimate the 3D position of the target using the simulated cameras, satisfying the triangulation error and an error tolerance | Satisfied the triangulation error, but a max position error of 13cm | Failed 
+| NEED-002 | Vision need | Target position should be within 10cm error | Max error of 15.5cm | Failed
+| VIS-001 | Stereo target position | The vision subsystem should estimate the 3D position of the target using the simulated cameras, satisfying the triangulation error and an error tolerance | Satisfied the triangulation error, but a max position error of 15.5cm | Failed 
 | VIS-002 | Measurement validation | The vision subsystem should reject measurements when a triangulation error exceeds 0.05 | The system rejected measurements with high triangulation error| Pass
-| PERF-003 | Vision accuracy | the maximum target 3D pose error should be below 13 cm | max position error of 9.88cm | Failed
+| PERF-003 | Vision accuracy | the maximum target 3D pose error should be below 10 cm | max position error of 15.5cm | Failed
 
 ### 5.3 Trajectory 
 

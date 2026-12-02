@@ -185,7 +185,9 @@ def stay(arm_id):
         p.stepSimulation()
 
 
-def go_to_PD(arm_id, last_q_solution,target_velocity=0.0):
+
+
+def go_to_PD(arm_id, last_q_solution,target_velocity=[0.0]*7):
     """
     Moves the robotic arm to a target position using a PD controller.
     Args:
@@ -199,6 +201,8 @@ def go_to_PD(arm_id, last_q_solution,target_velocity=0.0):
     if last_q_solution is not None:
         for joint_index, I_eff in enumerate(effective_inertias):
             set_joint_position_PD(joint_index, last_q_solution[joint_index], arm_id, I_eff, target_velocity[joint_index])
+            p.stepSimulation()
+
 
 def get_current_joint_positions(arm_id):
     """
