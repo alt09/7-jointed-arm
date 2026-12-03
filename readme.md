@@ -115,57 +115,58 @@ The dimensions and joint arrangements shown above are my estimates created only 
 ## Inverse kinematics
 - Number of tests: 10,000
 - Reachable targets: 9,335/10000
-- Reachable target success rate: 93.35%
-- Unreachable targets: 665/10,000 (6.65%)
-- Max iterations reached: 665/10000 (6.65%)
-
+- Reachable target success rate: 100%
+- Unreachable targets: 639/10,000 (6.65%)
+- Max iterations reached: 639/10000 (6.65%)
+- Max iterations reached within the tolerance 82/639(12.83%)
   
 ```The unreachable targets are most likely caused by physically impossible positions, such as targets located inside the robotic arm or singularities```
 
 ### Position
-- Average Position Error: 0.0000476238 m
-- Max Position Error: 0.0000989956 m
+- Average Position Error: 0.00004 m
+- Max Position Error: 0.00009 m
 
 ### Orientation
-- Average Orientation Error: 0.0000487156 rad (0.002791°)
-- Max Orientation Error: 0.0000999895 rad (0.005729°)
+- Average Orientation Error: 0.00004 rad (0.002791°)
+- Max Orientation Error: 0.0001 rad (0.00572°)
 
 ### Media
-![image](/Media/Test/Kinematics/Error_Statistics.png)
-![image](/Media/Test/Kinematics/Successful_Simulations_vs_iteration.png)
+![image](/Media/Test/Kinematics/statistics/Kinematics%20Test%20Statistics(Orientation%20Error).png)
+![image](/Media/Test/Kinematics/statistics/Kinematics%20Test%20Statistics(Pose%20Error).png)
+![image](/Media/Test/Kinematics/Elapsed%20Time%20vs%20Test%20Number.png)
 ## Vision
 ### Set up
 
 - Number of tests: 100
 - Object: sphere2.urdf
 - change DETECT_COLOR_MIN Constant to [0, 0, 0] (to detect all colors)
-- Test that can be seen: 64
-- Successful test: 64/64
+- Test that can be seen: 125
+- Successful test: 123/125
 
 ```The error can depend on the shape of the object and where the centeroid is located. A circle and sphere are the best shapes to test the accuracy)```
 
 ### Error measurements  
-- Mean error: 0.03796173044847929 m
-- Maximum error: 0.0988306821930961 m  
-- best before 6.519202405202649 m
+- Mean error: 0.042 m
+- Maximum error: 0.13 m  
+- best before 13 m
 
 ### Results 
-The mean position error across accepted detections was approximately 3.79 cm. The maximum error of 9.88 cm.
+The mean position error across accepted detections was approximately 4.2 cm. The maximum error of 13 cm.
 
 Increasing the resolution of the camera increased the accuracy of the measurements, but it also made the simulation slower. 
 Increasing more the resolution will only make the simulation slower and the accuracy will remain almost the same.
 
 The primary limitation is the detection range. As the target moves farther away, the vision system becomes less reliable, resulting in missed detections and occasional large position errors.
 
-The best tested distance was approximately 6.52 m.
+The distance that is the borderline between an accepted result and out of the tolerance is approximately 13 m.
 
 ### Media
 
-![image](/Media/Test/Vision/Best_Vision_Distance.png)
-![image](/Media/Test/Vision/Vision_Position_Error_Statistics.png)
-![image](/Media/Test/Vision/Vision_Position_vs_iteration.png)
+![image](/Media/Test/Vision/Error%20vs%20Distance.png)
+![image](/Media/Test/Vision/Elapsed%20Time%20vs%20Iterations.png)
+![image](/Media/Test/Vision/statistics/Vision%20Test%20Statistics(error).png)
 
-## System Architecture
+# System Architecture
 
 The system integrates stereo vision, custom kinematics, trajectory generation, and PD control in a PyBullet simulation environment.
 
