@@ -311,10 +311,10 @@ def plot(title, x, y, xlabel, ylabel,folder=None):
     plt.grid()
     dir = f"Media/{folder}" if constants.Constants.Simulation.ENABLE_SIMULATION else f"Media/Test/{folder}"
     if folder:
-        plt.savefig(f"{dir}/{title}.png")
+        plt.savefig(f"{dir}/{title}.png".replace(" ", "_"))
 
     else:
-        plt.savefig(f"Media/Test/{title}.png")
+        plt.savefig(f"Media/Test/{title}.png".replace(" ", "_"))
         
     plt.show()
 
@@ -345,10 +345,10 @@ def plot_3d_positions(title,iterations, positions, actual_positions,folder=None)
     dir = f"Media/{folder}" if constants.Constants.Simulation.ENABLE_SIMULATION else f"Media/Test/{folder}"
 
     if folder:
-        plt.savefig(f"{dir}/{title}.png")
+        plt.savefig(f"{dir}/{title}.png".replace(" ", "_"))
     
     else:
-        plt.savefig(f"Media/Test/{title}.png")
+        plt.savefig(f"Media/Test/{title}.png".replace(" ", "_"))
 
     plt.show()
 
@@ -363,9 +363,9 @@ def plot_statistics(title, labels, values, folder=None):
 
 
     if folder:
-        plt.savefig(f"{dir}/statistics/{title}.png")
+        plt.savefig(f"{dir}/statistics/{title}.png".replace(" ", "_"))
 
     else:
-        plt.savefig(f"Media/Test/{title}.png")
+        plt.savefig(f"Media/Test/{title}.png".replace(" ", "_"))
     
     plt.show()

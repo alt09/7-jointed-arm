@@ -33,7 +33,7 @@ python Main.py
 - Feedback control using PD controller 
 
 ## Demo 
-![](/Media/Demo/Video%20Project%202.gif)
+![](/Media/Demo/Video_Project_2.gif)
 ## Reference Data:
 - source: https://www.asc-csa.gc.ca/eng/iss/canadarm2/canadarm-canadarm2-canadarm3-comparative-table.asp 
 - Length = 8.5m long arm 
@@ -131,9 +131,9 @@ The dimensions and joint arrangements shown above are my estimates created only 
 - Max Orientation Error: 0.0001 rad (0.00572°)
 
 ### Media
-![image](/Media/Test/Kinematics/statistics/Kinematics%20Test%20Statistics(Orientation%20Error).png)
-![image](/Media/Test/Kinematics/statistics/Kinematics%20Test%20Statistics(Pose%20Error).png)
-![image](/Media/Test/Kinematics/Elapsed%20Time%20vs%20Test%20Number.png)
+![image](/Media/Test/Kinematics/statistics/Kinematics_Test_Statistics(Orientation_Error).png)
+![image](/Media/Test/Kinematics/statistics/Kinematics_Test_Statistics(Pose_Error).png)
+![image](/Media/Test/Kinematics/Elapsed_Time_vs_Test_Number.png)
 ## Vision
 ### Set up
 
@@ -162,9 +162,9 @@ The distance that is the borderline between an accepted result and out of the to
 
 ### Media
 
-![image](/Media/Test/Vision/Error%20vs%20Distance.png)
-![image](/Media/Test/Vision/Elapsed%20Time%20vs%20Iterations.png)
-![image](/Media/Test/Vision/statistics/Vision%20Test%20Statistics(error).png)
+![image](/Media/Test/Vision/Error_vs_Distance.png)
+![image](/Media/Test/Vision/Elapsed_Time_vs_Iterations.png)
+![image](/Media/Test/Vision/statistics/Vision_Test_Statistics(error).png)
 
 # System Architecture
 
