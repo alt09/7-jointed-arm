@@ -59,20 +59,19 @@ def test_trajectory(number_of_tests=100):
         if not failed:
             success_count += 1 
 
-        log.log_tests(
-            any1=i,
-            any2=q_start.tolist(),
-            any3=q_goal.tolist(),
-            any4=([point["time"] for point in traj]), # position error
-            any5=([point["velocities"].tolist() for point in traj]), # actual velocity 
-            any6=([point["accelerations"].tolist() for point in traj]) # additional info
-        )
+        log.log_tests(values = [
+            i,
+            q_start.tolist(),
+            q_goal.tolist(),
+            [point["time"] for point in traj],
+            [point["velocities"].tolist() for point in traj],
+            [point["accelerations"].tolist() for point in traj],
+            success_count,
+            failed_count
+        ])
 
         print(f"Test {i+1}/{number_of_tests} completed.")
-    print(seed) #TODO: create a json file to save the seed value, number of tests, and the results of the tests for future reference
     log.close()
     print(f"Trajectory test completed. {success_count}/{number_of_tests} tests passed.")
     print(f"failed tests: {failed_count}")
-    plot.test_logger(log.file.name)
-
-                
+    plot.test_logger(log.file.name, rng)

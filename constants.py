@@ -5,7 +5,7 @@ class Constants:
 
     class Simulation:
         SEED = 56  # Default seed value (because of luffy)
-        ENABLE_SIMULATION = True # enable or disable the simulation, if set to False, the tests will run
+        ENABLE_SIMULATION = False # enable or disable the simulation, if set to False, the tests will run
         KIND_OF_TEST = 'trajectory' # 'kinematics' or 'vision' or 'trajectory'
         
         NUMBER_OF_TESTS = {
@@ -118,7 +118,9 @@ class Constants:
             "error",
             "distance",
             "can_see",
-            "actual_target_position"
+            "actual_target_position",
+            "successful_tests",
+            "failed_tests"
         ]
 
         TRAJECTORY_TEST_COLUMS = [
@@ -128,7 +130,9 @@ class Constants:
             "q_goal",
             "time_passed",
             "velocities",
-            "accelerations"
+            "accelerations",
+            "successful_tests",
+            "failed_tests"
         ]
 
         KINEMATICS_TEST_COLUMS = [
@@ -139,5 +143,8 @@ class Constants:
             "target_orientation",
             "position_solution",
             "target_position",
+            "successful_tests",
+            "failed_tests",
+            "max_iterations_reached"
         ]
 

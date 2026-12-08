@@ -1,0 +1,36 @@
+{
+    "kinematics": {
+        "average_pose_error": 4.888423402612675e-05,
+        "average_orientation_error": 4.824796716609746e-05,
+        "min_pose_error": 4.0359650452559896e-08,
+        "max_pose_error": 9.22679403447788e-05,
+        "min_orientation_error": 9.420976883277917e-06,
+        "max_orientation_error": 9.992516697738308e-05,
+        "seed": 11,
+        "successful_tests": 92,
+        "failed_tests": 0,
+        "max_iterations_reached": 8,
+        "elapsed_time": 8.202005600003758
+    },
+    "vision": {
+        "average_error": 0.03111319628861415,
+        "min_error": 0.0083273240431767,
+        "max_error": 0.0439460870642325,
+        "seed": 56,
+        "successful_tests": 8,
+        "failed_tests": 0,
+        "elapsed_time": 1.8169386000081431
+    },
+    "trajectory": {
+        "average_error": -0.00011712743243379612,
+        "min_error": -0.025000000000000005,
+        "max_error": 0.025000000000000005,
+        "average_acceleration": -0.009370194594703693,
+        "min_acceleration": -1.0,
+        "max_acceleration": 1.0,
+        "seed": 56,
+        "successful_tests": 100,
+        "failed_tests": 0,
+        "elapsed_time": 3.080008799995994
+    }
+}

@@ -3,7 +3,7 @@ import pandas as pd
 
 import matplotlib.pyplot as plt
 import numpy as np
-
+from Utils import logger
 import constants
 
 def plot_joint_data(log_file):
@@ -104,15 +104,17 @@ def plot_joint_data(log_file):
         folder="Sim"
     )
 
-def test_logger(log_file):
+def test_logger(log_file, seed=constants.Constants.Simulation.SEED):
     """
     Plots the joint data from the log file.
     and generates plots for position, error, and joint data.
     Args:
         log_file (str): Path to the log file.
     """
+    
     # read the log file into a pandas DataFrame
     data = pd.read_csv(log_file)
+    log = logger.ResultsSaver()
 
     kind_of_test = constants.Constants.Simulation.KIND_OF_TEST
 
@@ -125,6 +127,8 @@ def test_logger(log_file):
         distance = data["distance"]
         can_see_target = data["can_see"]
         actual_target_position = data["actual_target_position"].apply(eval)
+        failed_tests = data["failed_tests"]
+        successful_tests = data["successful_tests"]
 
         plot(
             title="Elapsed Time vs Iterations",
@@ -183,6 +187,17 @@ def test_logger(log_file):
             values=[error.min(), error.max(), error.mean()],
             folder="Vision"
         )
+
+        log.save_results({
+                "average_error": error.mean(),
+                "min_error": error.min(),
+                "max_error": error.max(),
+                "seed": seed,
+                "successful_tests": int(successful_tests.max()),
+                "failed_tests": int(failed_tests.max()),
+                "elapsed_time": float(elapsed_time.max())
+            }, "Tests/Results/results.json")
+        
     if kind_of_test == "kinematics":
 
         elapsed_time = data["elapsed"]
@@ -191,6 +206,10 @@ def test_logger(log_file):
         orientation_error = data["orientation_error"]
         position_solution = data["position_solution"].apply(eval)
         target_position = data["target_position"].apply(eval)
+        failed_count = data["failed_tests"]
+        success_count = data["successful_tests"]
+        max_iterations_reached = data["max_iterations_reached"]
+
 
         plot(
             title="Elapsed Time vs Test Number",
@@ -240,6 +259,20 @@ def test_logger(log_file):
             folder="Kinematics"
         )
 
+        log.save_results({
+
+                "average_pose_error": pose_error.mean(),
+                "average_orientation_error": orientation_error.mean(),
+                "min_pose_error": pose_error.min(),
+                "max_pose_error": pose_error.max(),
+                "min_orientation_error": orientation_error.min(),
+                "max_orientation_error": orientation_error.max(),
+                "seed": seed,
+                "successful_tests": int(success_count.max()),
+                "failed_tests": int(failed_count.max()),
+                "max_iterations_reached": int(max_iterations_reached.max()),
+                "elapsed_time": float(elapsed_time.max())
+            }, "Tests/Results/results.json")
 
     if kind_of_test == "trajectory":
 
@@ -250,6 +283,8 @@ def test_logger(log_file):
         time_passed = data["time_passed"]
         velocities = data["velocities"].apply(eval)
         accelerations = data["accelerations"].apply(eval)
+        success_count = data["successful_tests"]
+        failed_count = data["failed_tests"]
 
         plot(
             title="Elapsed Time vs Test Number",
@@ -300,6 +335,19 @@ def test_logger(log_file):
             values=[np.mean([acc[i] for acc in accelerations]) for i in range(7)],
             folder="Trajectory"
         )
+
+        log.save_results({
+                "average_error": np.mean([np.mean([vel[i] for vel in velocities]) for i in range(7)]),
+                "min_error": np.min([np.min([vel[i] for vel in velocities]) for i in range(7)]),
+                "max_error": np.max([np.max([vel[i] for vel in velocities]) for i in range(7)]),
+                "average_acceleration": np.mean([np.mean([acc[i] for acc in accelerations]) for i in range(7)]),
+                "min_acceleration": np.min([np.min([acc[i] for acc in accelerations]) for i in range(7)]),
+                "max_acceleration": np.max([np.max([acc[i] for acc in accelerations]) for i in range(7)]),
+                "seed": seed,
+                "successful_tests": int(success_count.max()),
+                "failed_tests": int(failed_count.max()),
+                "elapsed_time": float(elapsed_time.max())
+            })
 
 def plot(title, x, y, xlabel, ylabel,folder=None):
     plt.figure(figsize=(12, 8))

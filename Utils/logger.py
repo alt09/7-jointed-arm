@@ -1,12 +1,8 @@
-import ast
 import csv
+import json 
 import os
 import time
-import pandas as pd
 from datetime import datetime
-
-import matplotlib.pyplot as plt
-import numpy as np
 
 from constants import Constants
 
@@ -111,12 +107,7 @@ class RobotLogger:
 
     def log_tests(  
         self,
-        any1=None,
-        any2=None,
-        any3=None,
-        any4=None,
-        any5=None,
-        any6=None,
+        values=[],
         end_time=None
     ):
         """
@@ -132,16 +123,8 @@ class RobotLogger:
         """
 
         elapsed = time.perf_counter() - self.start_time
-                
-        self.writer.writerow([
-        elapsed,
-        any1,
-        any2,
-        any3,
-        any4,
-        any5,
-        any6
-        ])
+
+        self.writer.writerow([elapsed] + values)
                 
 
         # If an end_time is specified and the elapsed time exceeds it, stop logging and close the file
@@ -155,3 +138,17 @@ class RobotLogger:
         Closes the CSV file.
         """
         self.file.close()
+class ResultsSaver:
+    def save_results(self, results, filename="Tests/Results/results.json"):
+        """
+        Saves the test results to a JSON file.
+        Args:
+            results (dict): A dictionary containing the test results.
+            filename (str): The name of the JSON file to save the results.
+        """
+        kind_of_test = Constants.Simulation.KIND_OF_TEST
+        with open(filename, 'r+') as f:
+            data = json.load(f)
+            data[kind_of_test] = results
+            f.seek(0)
+            json.dump(data, f, indent=4)
