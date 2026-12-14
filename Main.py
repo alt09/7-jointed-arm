@@ -24,6 +24,5 @@ def main():
             from Tests import test_trajectory
             test_trajectory.test_trajectory(Constants.Simulation.NUMBER_OF_TESTS)
 
-
 if __name__ == "__main__":
     main()

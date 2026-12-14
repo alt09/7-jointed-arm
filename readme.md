@@ -30,7 +30,12 @@ python Main.py
 - Position error checking
 - Last-known-target tracking when the target is temporarily out of sight
 - Trajectory generation 
-- Feedback control using PD controller 
+- Feedback control using PD controller
+- Test logging and data visualization
+- System requirements documentation
+- System architecture documentation
+- Verification plan and verification report
+- Automated documentation updates
 
 ## Demo 
 ![](/Media/Demo/Video_Project_2.gif)
@@ -97,6 +102,9 @@ The dimensions and joint arrangements shown above are my estimates created only 
 - OpenCV
 - URDF
 - Git 
+- json
+- csv
+
 
 ## What I Learned
 - Coordinate frames and transformations
@@ -110,25 +118,31 @@ The dimensions and joint arrangements shown above are my estimates created only 
 - 3D triangulation
 - Motion and control
 - Validation
+- Documentation 
+- Management of json and csv files 
 
-# accuracy  
+# Accuracy  
 ## Inverse kinematics
-- Number of tests: 10,000
-- Reachable targets: 9,335/10000
-- Reachable target success rate: 100%
-- Unreachable targets: 639/10,000 (6.65%)
-- Max iterations reached: 639/10000 (6.65%)
-- Max iterations reached within the tolerance 82/639(12.83%)
-  
+<!-- IK_GENERAL_START -->
+- Number of tests: 100 tests
+- Reachable targets: 92/100 
+- Reachable target success rate: 100.00%
+- Max iterations reached: 8/100 (8.00%)
+<!-- IK_GENERAL_END -->
 ```The unreachable targets are most likely caused by physically impossible positions, such as targets located inside the robotic arm or singularities```
 
 ### Position
-- Average Position Error: 0.00004 m
-- Max Position Error: 0.00009 m
-
+<!-- IK_POSE_START -->
+- Max Position Error: 9.22679403447788e-05 m
+- Min Position Error: 4.0359650452559896e-08 m
+- Mean Position Error: 4.888423402612675e-05 m
+<!-- IK_POSE_END --> 
 ### Orientation
-- Average Orientation Error: 0.00004 rad (0.002791°)
-- Max Orientation Error: 0.0001 rad (0.00572°)
+<!-- IK_ORIENTATION_START -->
+- Max Orientation Error: 9.992516697738308e-05 rad (0.005725295170894023 °)
+- Min Orientation Error: 9.420976883277917e-06 rad (0.0005397826702370536 °)
+- Average Orientation Error: 4.824796716609746e-05 rad (0.0027644072236980457 °)
+<!-- IK_ORIENTATION_END -->
 
 ### Media
 ![image](/Media/Test/Kinematics/statistics/Kinematics_Test_Statistics(Orientation_Error).png)
@@ -137,28 +151,33 @@ The dimensions and joint arrangements shown above are my estimates created only 
 ## Vision
 ### Set up
 
-- Number of tests: 100
+<!-- VISION_GENERAL_START -->
+- Number of tests: 8 tests
+- Successful tests: 8/8
+- Failed tests: 0/8
+
+<!-- VISION_GENERAL_END -->
 - Object: sphere2.urdf
 - change DETECT_COLOR_MIN Constant to [0, 0, 0] (to detect all colors)
-- Test that can be seen: 125
-- Successful test: 123/125
 
 ```The error can depend on the shape of the object and where the centeroid is located. A circle and sphere are the best shapes to test the accuracy)```
 
-### Error measurements  
-- Mean error: 0.042 m
-- Maximum error: 0.13 m  
-- best before 13 m
+### Error measurements
+<!-- VISION_ERROR_START -->
+- Max Position Error: 0.0439460870642325 m
+- Min Position Error: 0.0083273240431767 m
+- Mean Position Error: 0.03111319628861415 m
+<!-- VISION_ERROR_END -->  
 
 ### Results 
-The mean position error across accepted detections was approximately 4.2 cm. The maximum error of 13 cm.
+<!-- VISION_RESULTS_START -->
+The mean position error across accepted detections was approximately 3.11 cm. The maximum error of 4.39 cm.
+<!-- VISION_RESULTS_END -->
 
 Increasing the resolution of the camera increased the accuracy of the measurements, but it also made the simulation slower. 
 Increasing more the resolution will only make the simulation slower and the accuracy will remain almost the same.
 
 The primary limitation is the detection range. As the target moves farther away, the vision system becomes less reliable, resulting in missed detections and occasional large position errors.
-
-The distance that is the borderline between an accepted result and out of the tolerance is approximately 13 m.
 
 ### Media
 
@@ -206,7 +225,8 @@ flowchart TD
     subgraph LOG["Logging and Performance Analysis"]
         J["CSV Data Logging"]
         L["Performance Metrics<br/>Tracking Error<br/>Settling Time<br/>Position and Orientation Error"]
-        J --> L
+        M["Automated documentation updates"]
+        J --> L --> M
     end
 
     H -.->|"Simulation Data"| J
@@ -222,7 +242,7 @@ flowchart TD
     class D,E planning
     class F,G control
     class H,I simulation
-    class J,L logging
+    class J,L,M logging
 ```
 
 ### Data Flow

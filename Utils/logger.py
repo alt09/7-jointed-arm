@@ -4,6 +4,7 @@ import os
 import time
 from datetime import datetime
 
+from Utils import update_md
 from constants import Constants
 
 class RobotLogger:
@@ -152,3 +153,6 @@ class ResultsSaver:
             data[kind_of_test] = results
             f.seek(0)
             json.dump(data, f, indent=4)
+        
+        update_md.update_readme()
+    
