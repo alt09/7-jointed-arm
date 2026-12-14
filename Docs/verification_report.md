@@ -106,7 +106,9 @@ The purpose of this project is to develop a 7 jointed robotic arm simulation tha
 | VIS-003 | Target loss handling | The vision should be able to retain the last valid target 3D pose when the target is undetectable | The system recognizes when the target is lost and stores the last position | Pass 
 | CTRL-001 | End effector settling | The controller should bring the end effector to the target position within the settling time. | The controller settles within the settling time | Pass
 | LOG-001 | Trajectory logging | The log file contains the 3D target position and the actual 3D position as well as the position and target position of each joint | The log file shows the data necessary to analyze the arm trajectory performance| Pass
-| PERF-004 | Settling time | the controller should settle within 0.2 seconds | The controller settles within the settling time | Pass
+| LOG-002 | Results logging | The system should generate a Json file that records the results for each test | The system generate the Json file for each test | Pass
+| LOG-003 | Readme file auto update | The readme file should automatically be updated after each change on the results file | The system updated the readme file correctly | Pass 
+PERF-004 | Settling time | the controller should settle within 0.2 seconds | The controller settles within the settling time | Pass
 
 ## 6. Defects
 

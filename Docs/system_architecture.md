@@ -3,7 +3,7 @@
 ## 7-Jointed Robotic Arm Simulation
 
 **Document ID:** ARCH-001  
-**Version:** 1.0  
+**Version:** 2.0  
 **Status:** Approved   
 **Project:** 7 Jointed Arm  
 **System Type:** Robotic arm simulation and software verification
@@ -25,6 +25,7 @@ The purpose of this project is to develop a 7 jointed robotic arm simulation tha
 - Joint level motion control.
 - Target tracking.
 - Data logging
+- Automated documentation updates
 
 ### 2.2 Excluded from scope
 
@@ -32,6 +33,7 @@ The purpose of this project is to develop a 7 jointed robotic arm simulation tha
 - Flight qualified software development.
 - Spacecraft certification.
 - Validation against actual Canadarm3 flight hardware or operational specifications.
+- Automatic requirement verification
 
 # 3. Architecture 
 
@@ -50,6 +52,8 @@ The system is divided into subsystems in charged of the process to convert the t
 
 6. The logging file records the resulting behavior for later review 
 
+7. The logging results are used to update the documentation 
+
 ## 3.2 Diagram 
 
 ```mermaid
@@ -62,6 +66,7 @@ flowchart TD
     G --> H[PyBullet simulation]
     H --> I[Joint and End-Effector State]
     G --> K[Logger]
+    K --> L[Documentation update]
     I --> G
     B --> K
     F --> K
@@ -232,6 +237,7 @@ Each implementation must be defined by using coordinate frames used by the camer
 - Robot geometry and simulated dynamics are simplified.
 - Vision performance depends on simulated observation conditions.
 - A successful simulation does not establish the actual Canadarm3 performance.
+- Requirements are verified manually to avoid errors. 
 
 ## 11. Related Documents
 
@@ -239,9 +245,11 @@ Each implementation must be defined by using coordinate frames used by the camer
 - `docs/requirements_traceability.csv` — links between requirements, implementation, and verification.
 - `docs/verification_plan.md` — verification procedures and acceptance criteria.
 - `docs/verification_report.md` — measured results and verification evidence.
+- `readme.md` — description and summary of the system.
 
 ## 12. Revision History
 
 | Version | Date | Description |
 |---|---|---|
 | 1.0 | 2026-10-15 | Initial architecture document |
+| 2.0 | 2026-12-13 | Automated documentation updates |

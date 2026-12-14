@@ -1,5 +1,6 @@
 import json
 def update_readme():
+
     with open("Tests/results/results.json", "r") as file:
 
         results = json.load(file)

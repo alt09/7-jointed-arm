@@ -14,7 +14,9 @@ VIS-003,Vision\opencv.py,Test-general-001,The vision should be able to retain th
 MOT-001,Movement\trajectory.py,Test-trajectory-001,The calculated joint acceleration should not exceed the joint acceleration limits of 1 rad/second^2.,Pass,Feat #12: commit #127,N/A
 MOT-002,Movement\trajectory.py,Test-trajectory-001,The calculated joint velocities should not exceed the joint velocity limits of 1 rad/second.,Pass,Feat #12: commit #127,N/A
 CTRL-001,Utils\pid.py,Test-general-001,The controller should bring the end effector to the target position within the settling time.,Pass,Feat #12: commit #127,N/A
-LOG-001,Utils\logger.py,Test-general-001,The log file contains the 3D target position and the actual 3D position as well as the position and target position of each joint.,Pass,Feat #12: commit #127,N/A
+LOG-001,Utils\logger.py,Test-general-001,The log file contains the 3D target position and the actual 3D position as well as the position and target position of each joint.,Pass,Feat#14-improve-test-logging : commit #133 ,N/A
+LOG-002,Utils\logger.py,Test-general-001,Results logging | The system should generate a Json file that records the results for each test.,Pass,Feat#14-improve-test-logging : commit #133 ,N/A
+LOG-003,Utils\logger.py,Test-general-001,Readme file auto update| The readme file should automatically be updated after each change on the results file | Analysis.,Pass,Feat#14-improve-test-logging : commit #133 ,N/A
 PERF-001,Movement\kinematics.py,Test-kinematics-001,FK solutions should mantein a maximum error below 1cm.,Pass,Feat #12: commit #127,N/A
 PERF-002,Movement\kinematics.py,Test-kinematics-001,IK solutions should mantein a maximum error below 1cm.,Pass,Feat #12: commit #127,N/A
 PERF-003,Vision\opencv.py,Test-vision-001,the maximum target 3D pose error should be below 10 cm.,Fail,Feat #12: commit #127,Max error of 13.5cm
