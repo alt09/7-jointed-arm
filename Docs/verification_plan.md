@@ -3,7 +3,7 @@
 ## 7-Jointed Robotic Arm Simulation
 
 **Document ID:** VPLAN-001  
-**Version:** 1.0
+**Version:** 1.1
 **Status:** Approved  
 **Project:** 7-Jointed Arm  
 **Related Document:** SRS-001 — System Requirements Specification
@@ -59,7 +59,7 @@ The purpose of this project is to develop a 7 jointed robotic arm simulation tha
 | Configuration | Version |
 |---|---|
 | Python | 3.14.0 |
-| Git commit number and branch | Feat#4-systems-engineering : commit #108 | 
+| Git commit number and branch | Feat#14-improve-test-logging : commit#133 | 
 | OS | Windows 11 Home | 25H2 |
 
 ## 5. General Verification procedure 
@@ -163,7 +163,8 @@ The purpose of this project is to develop a 7 jointed robotic arm simulation tha
 ### 6.4 General Test 
 
 **Test ID:** Test-general-001   
-**Requirements linked:** NEED-003, MOT-001, MOT-002, CTRL-001, PERF-004   
+**Requirements linked:** NEED-003, MOT-001, MOT-002, CTRL-001, PERF-004, LOG-001, LOG-002, LOG-003
+   
 **Method:** Analysis, inspection and Demonstration    
 
 **Objective:** Verify the full system
@@ -203,4 +204,4 @@ The purpose of this project is to develop a 7 jointed robotic arm simulation tha
 | Version | Date | Description |
 |---|---|---|
 | 1.0  | 2026-10-20 | Initial verification plan draft |
-
+| 1.1 | 2026-12-13 | Automated documentation updates |

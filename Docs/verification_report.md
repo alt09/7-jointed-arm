@@ -3,7 +3,7 @@
 ## 7-Jointed Robotic Arm Simulation
 
 **Document ID:** VR-001  
-**Version:** 1.0 
+**Version:** 2.0 
 **Status:** Approved   
 **Project:** 7 Jointed Arm  
 **System Type:** Robotic arm simulation and software verification
@@ -57,9 +57,9 @@ The purpose of this project is to develop a 7 jointed robotic arm simulation tha
 
 | Metric | Result |
 |---|---|
-| Total planned test cases | [10250] |
-| Tests executed | [10250] |
-| Tests passed | [10248] |
+| Total planned test cases | [10225] |
+| Tests executed | [10225] |
+| Tests passed | [10223] |
 | Tests failed | [2] |
 | Tests blocked | [0] |
 | Requirements verified | [21] |
@@ -106,15 +106,17 @@ The purpose of this project is to develop a 7 jointed robotic arm simulation tha
 | VIS-003 | Target loss handling | The vision should be able to retain the last valid target 3D pose when the target is undetectable | The system recognizes when the target is lost and stores the last position | Pass 
 | CTRL-001 | End effector settling | The controller should bring the end effector to the target position within the settling time. | The controller settles within the settling time | Pass
 | LOG-001 | Trajectory logging | The log file contains the 3D target position and the actual 3D position as well as the position and target position of each joint | The log file shows the data necessary to analyze the arm trajectory performance| Pass
-| PERF-004 | Settling time | the controller should settle within 0.2 seconds | The controller settles within the settling time | Pass
+| LOG-002 | Results logging | The system should generate a Json file that records the results for each test | The system generate the Json file for each test | Pass
+| LOG-003 | Readme file auto update | The readme file should automatically be updated after each change on the results file | The system updated the readme file correctly | Pass 
+PERF-004 | Settling time | the controller should settle within 0.2 seconds | The controller settles within the settling time | Pass
 
 ## 6. Defects
 
 | Defect ID | Test ID | Description | Severity | Resolution | Retest status |
 |---|---|---|---|---|---|
-| DEF-001 | Need-002 | The average vision error is below 10 cm, but it reaches at a max error of 15.5 cm or higher | medium | Vision tuning and complementation with other way to detect the target | Reopened 
+| DEF-001 | Need-002 | The average vision error is below 10 cm, but it reaches at a max error of 12.8 cm or higher | medium | Vision tuning and complementation with other way to detect the target | Reopened 
 | DEF-002 | VIS-001 | The triangulation error is satisfied, but the position error is not | medium | Vision tuning and complementation with other way to detect the target | Reopened
-| DEF-003 | PERF-003 |  max error of 15.5 cm or higher | medium | Vision tuning and complementation with other way to detect the target | Reopened 
+| DEF-003 | PERF-003 |  max error of 12.8 cm or higher | medium | Vision tuning and complementation with other way to detect the target | Reopened 
 
 ## 7. Conclusions 
 

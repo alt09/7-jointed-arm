@@ -57,7 +57,7 @@ def test_vision(number_of_tests=8):
                     roll = 0,
                     upAxisIndex = 2
                 )
-                cam_info =opencv.get_info_from_camera_image(endeffector_info=None, viewMatrix1=viewMatrix1, viewMatrix2=viewMatrix2)
+                cam_info = opencv.get_info_from_camera_image(endeffector_info=None, viewMatrix1=viewMatrix1, viewMatrix2=viewMatrix2)
                 
                 last_target_position = None
                 last_q_solution, last_target_position,_,is_seeing = dodge.close_to_target(
@@ -71,7 +71,11 @@ def test_vision(number_of_tests=8):
                     last_target_position,
                     [[0.5,0.5,0],0]
                 )
-                if isinstance(last_target_position, list) == False:
+                if isinstance(last_target_position, list) == True:
+                    Failed_tests += 1
+                    print(f"Failed to detect target. Total failed tests: {Failed_tests}")
+                    p.removeBody(r2d2_id)
+                else:
                     p.removeBody(r2d2_id)
                     print("last_target_position:", last_target_position)
                     can_see = is_seeing is False
@@ -83,14 +87,6 @@ def test_vision(number_of_tests=8):
                     error = np.linalg.norm(np.array(last_target_position.tolist()) - np.array([j-size/2, i+11, k-size/2])) if last_target_position is not None else None
                     print(f"Error: {error:.4f}" if error is not None else "Error: None")
                     distance = np.linalg.norm(np.array([j-size/2, i+11, k-size/2]) - np.array([0.5,0.5,0]))
-                    log.log_tests(
-                        any1=iterations, #  we can log the test number
-                        any2=(last_target_position.tolist() if last_target_position is not None else [0,0,0]),  # Log the Vision position 
-                        any3=error,  # Log the error 
-                        any4=distance,  # Log the distance 
-                        any5=can_see ,  
-                        any6=[j-size/2, i+11, k-size/2],
-                    )
                     iterations += 1
                     if last_target_position is None:
                         can_see = False
@@ -99,10 +95,18 @@ def test_vision(number_of_tests=8):
                     else:
                         Failed_tests += 1
                     print (f"Successful tests: {successful_tests}, Failed tests: {Failed_tests}")
-                else:
-                    Failed_tests += 1
-                    print(f"Failed to detect target. Total failed tests: {Failed_tests}")
-                    p.removeBody(r2d2_id)
+                    log.log_tests(
+                        values = [
+                            iterations, #  we can log the test number
+                            (last_target_position.tolist() if last_target_position is not None else [0,0,0]),  # Log the Vision position 
+                            error,  # Log the error 
+                            distance,  # Log the distance 
+                            can_see,  
+                            [j-size/2, i+11, k-size/2],
+                            successful_tests,
+                            Failed_tests,
+                        ]
+                    )
     print(f"Total Successful tests: {successful_tests}, Total Failed tests: {Failed_tests}")
     log.close()
     plot.test_logger(log.file.name)
