@@ -30,10 +30,15 @@ python Main.py
 - Position error checking
 - Last-known-target tracking when the target is temporarily out of sight
 - Trajectory generation 
-- Feedback control using PD controller 
+- Feedback control using PD controller
+- Test logging and data visualization
+- System requirements documentation
+- System architecture documentation
+- Verification plan and verification report
+- Automated documentation updates
 
 ## Demo 
-![](/Media/Demo/Video%20Project%202.gif)
+![](/Media/Demo/Video_Project_2.gif)
 ## Reference Data:
 - source: https://www.asc-csa.gc.ca/eng/iss/canadarm2/canadarm-canadarm2-canadarm3-comparative-table.asp 
 - Length = 8.5m long arm 
@@ -97,6 +102,9 @@ The dimensions and joint arrangements shown above are my estimates created only 
 - OpenCV
 - URDF
 - Git 
+- json
+- csv
+
 
 ## What I Learned
 - Coordinate frames and transformations
@@ -110,62 +118,74 @@ The dimensions and joint arrangements shown above are my estimates created only 
 - 3D triangulation
 - Motion and control
 - Validation
+- Documentation 
+- Management of json and csv files 
 
-# accuracy  
+# Accuracy  
 ## Inverse kinematics
-- Number of tests: 10,000
-- Reachable targets: 9,335/10000
-- Reachable target success rate: 93.35%
-- Unreachable targets: 665/10,000 (6.65%)
-- Max iterations reached: 665/10000 (6.65%)
-
-  
+<!-- IK_GENERAL_START -->
+- Number of tests: 10000 tests
+- Reachable targets: 9361/10000 
+- Reachable target success rate: 100.00%
+- Max iterations reached: 639/10000 (6.39%)
+<!-- IK_GENERAL_END -->
 ```The unreachable targets are most likely caused by physically impossible positions, such as targets located inside the robotic arm or singularities```
 
 ### Position
-- Average Position Error: 0.0000476238 m
-- Max Position Error: 0.0000989956 m
-
+<!-- IK_POSE_START -->
+- Max Position Error: 9.905090138602456e-05 m
+- Min Position Error: 6.1272005551632145e-09 m
+- Mean Position Error: 4.807889128030726e-05 m
+<!-- IK_POSE_END --> 
 ### Orientation
-- Average Orientation Error: 0.0000487156 rad (0.002791°)
-- Max Orientation Error: 0.0000999895 rad (0.005729°)
+<!-- IK_ORIENTATION_START -->
+- Max Orientation Error: 9.999125135668851e-05 rad (0.005729081530118168 °)
+- Min Orientation Error: 1.217315894170747e-06 rad (6.974712198305141e-05 °)
+- Average Orientation Error: 4.830070662314941e-05 rad (0.002767428974553298 °)
+<!-- IK_ORIENTATION_END -->
 
 ### Media
-![image](/Media/Test/Kinematics/Error_Statistics.png)
-![image](/Media/Test/Kinematics/Successful_Simulations_vs_iteration.png)
+![image](/Media/Test/Kinematics/statistics/Kinematics_Test_Statistics(Orientation_Error).png)
+![image](/Media/Test/Kinematics/statistics/Kinematics_Test_Statistics(Pose_Error).png)
+![image](/Media/Test/Kinematics/Elapsed_Time_vs_Test_Number.png)
 ## Vision
 ### Set up
 
-- Number of tests: 100
+<!-- VISION_GENERAL_START -->
+- Number of tests: 125 tests
+- Successful tests: 123/125
+- Failed tests: 2/125
+
+<!-- VISION_GENERAL_END -->
 - Object: sphere2.urdf
 - change DETECT_COLOR_MIN Constant to [0, 0, 0] (to detect all colors)
-- Test that can be seen: 64
-- Successful test: 64/64
 
 ```The error can depend on the shape of the object and where the centeroid is located. A circle and sphere are the best shapes to test the accuracy)```
 
-### Error measurements  
-- Mean error: 0.03796173044847929 m
-- Maximum error: 0.0988306821930961 m  
-- best before 6.519202405202649 m
+### Error measurements
+<!-- VISION_ERROR_START -->
+- Max Position Error: 0.1286419651131267 m
+- Min Position Error: 0.0090625097548517 m
+- Mean Position Error: 0.04569506872180201 m
+<!-- VISION_ERROR_END -->  
 
 ### Results 
-The mean position error across accepted detections was approximately 3.79 cm. The maximum error of 9.88 cm.
+<!-- VISION_RESULTS_START -->
+The mean position error across accepted detections was approximately 4.57 cm. The maximum error of 12.86 cm.
+<!-- VISION_RESULTS_END -->
 
 Increasing the resolution of the camera increased the accuracy of the measurements, but it also made the simulation slower. 
 Increasing more the resolution will only make the simulation slower and the accuracy will remain almost the same.
 
 The primary limitation is the detection range. As the target moves farther away, the vision system becomes less reliable, resulting in missed detections and occasional large position errors.
 
-The best tested distance was approximately 6.52 m.
-
 ### Media
 
-![image](/Media/Test/Vision/Best_Vision_Distance.png)
-![image](/Media/Test/Vision/Vision_Position_Error_Statistics.png)
-![image](/Media/Test/Vision/Vision_Position_vs_iteration.png)
+![image](/Media/Test/Vision/Error_vs_Distance.png)
+![image](/Media/Test/Vision/Elapsed_Time_vs_Iterations.png)
+![image](/Media/Test/Vision/statistics/Vision_Test_Statistics(error).png)
 
-## System Architecture
+# System Architecture
 
 The system integrates stereo vision, custom kinematics, trajectory generation, and PD control in a PyBullet simulation environment.
 
@@ -205,7 +225,8 @@ flowchart TD
     subgraph LOG["Logging and Performance Analysis"]
         J["CSV Data Logging"]
         L["Performance Metrics<br/>Tracking Error<br/>Settling Time<br/>Position and Orientation Error"]
-        J --> L
+        M["Automated documentation updates"]
+        J --> L --> M
     end
 
     H -.->|"Simulation Data"| J
@@ -221,7 +242,7 @@ flowchart TD
     class D,E planning
     class F,G control
     class H,I simulation
-    class J,L logging
+    class J,L,M logging
 ```
 
 ### Data Flow

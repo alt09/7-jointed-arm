@@ -4,7 +4,7 @@ import pybullet_data
 import constants
 from Movement import kinematics, dodge, robot_controller, trajectory
 from Vision import opencv
-from Utils import logger, utils
+from Utils import logger, plot, utils
 
 
 def sim():
@@ -101,7 +101,7 @@ def sim():
                     r2d2_id = None
                 
                 # follow the generated trajectory
-                trajectory.follow_trajectory(arm_id, traj)                 
+                               
 
             # this is a debug line to visualize the distance between the end effector and the last known target position
                 if last_target_position is not None:
@@ -116,7 +116,6 @@ def sim():
                     )
 
                 for i in range(7):
-
                     actual_position = q_current[i]
                     actual_velocity = qdot_current[i]
 
@@ -128,13 +127,13 @@ def sim():
                         actual_position=actual_position,
                         actual_velocity=actual_velocity,
                         additional_info=robot_controller.get_end_effector_state(arm_id)[0],  # Log the end effector position as additional info
-                        target_position=last_target_position.tolist() if last_target_position is None else robot_controller.get_end_effector_state(arm_id)[0],  # Log the last known target position or the end effector position if no target is known
-                        end_time=10000.0  # Stop logging after 10 seconds 
+                        target_position=last_target_position.tolist() if last_target_position is not None else robot_controller.get_end_effector_state(arm_id)[0],  # Log the last known target position or the end effector position if no target is known
+                        end_time=100.0  # Stop logging after 100 seconds 
                     )
-
+                trajectory.follow_trajectory(arm_id, traj)  
     finally:  
 
         # Close the logger and plot the joint data
         log.close()
         print("Simulation ended. Generating plots...")
-        logger.plot_joint_data(log.file.name)
+        plot.plot_joint_data(log.file.name) # TODO: change this to plot  not logger 

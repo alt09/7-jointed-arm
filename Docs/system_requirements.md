@@ -3,7 +3,7 @@
 ## 7-Jointed Robotic Arm Simulation
 
 **Document ID:** SRS-001  
-**Version:** 1.1 
+**Version:** 1.2 
 **Status:** Approved   
 **Project:** 7 Jointed Arm  
 **System Type:** Robotic arm simulation and software verification
@@ -98,7 +98,8 @@ Simultaneously, it records measurements and errors to analyze them later.
 | ID | Name | Acceptance criteria | Verification method
 |---|---|---|---|
 | LOG-001 | Trajectory logging | The log file contains the 3D target position and the actual 3D position as well as the position and target position of each joint | Analysis
-
+| LOG-002 | Results logging | The system should generate a Json file that records the results for each test | Analysis
+| LOG-003 | Readme file auto update | The readme file should automatically be updated after each change on the results file | Analysis
 ## 7. Performance Requirements
 
 | ID | Name | Acceptance criteria | Verification method
@@ -114,7 +115,7 @@ Each system requirement is linked to one or more verification procedures and ann
 
 A requirement shall be marked **Pass** only after its defined acceptance criteria have been evaluated
 
-Failed or incomplete tests shall be documented with their limitations and current status in the notes and marked as **Failed**.
+Failed or incomplete tests shall be documented with their limitations and current status in the notes and marked as **Fail**.
 
 **Not Run** Verification has not been executed
 
@@ -126,4 +127,4 @@ Failed or incomplete tests shall be documented with their limitations and curren
 |---|---|
 | 1.0 | First of the system requirements specification. |
 | 1.1 | First review changes of the system requirements. |
-
+| 1.2 | Automated documentation updates |
