@@ -1,7 +1,6 @@
 import constants
 import numpy as np
 
-
 def calculate_PD_gain(I_eff): 
     """
     Calculates the proportional and derivative gains for a PID controller.
@@ -34,4 +33,3 @@ def calculate_torque(I_eff, target_position, target_velocity, current_position, 
     tau = np.clip(tau, -100, 100)  # Limit the torque to a reasonable range
 
     return tau
-

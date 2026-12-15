@@ -124,24 +124,24 @@ The dimensions and joint arrangements shown above are my estimates created only 
 # Accuracy  
 ## Inverse kinematics
 <!-- IK_GENERAL_START -->
-- Number of tests: 100 tests
-- Reachable targets: 92/100 
+- Number of tests: 10000 tests
+- Reachable targets: 9361/10000 
 - Reachable target success rate: 100.00%
-- Max iterations reached: 8/100 (8.00%)
+- Max iterations reached: 639/10000 (6.39%)
 <!-- IK_GENERAL_END -->
 ```The unreachable targets are most likely caused by physically impossible positions, such as targets located inside the robotic arm or singularities```
 
 ### Position
 <!-- IK_POSE_START -->
-- Max Position Error: 9.22679403447788e-05 m
-- Min Position Error: 4.0359650452559896e-08 m
-- Mean Position Error: 4.888423402612675e-05 m
+- Max Position Error: 9.905090138602456e-05 m
+- Min Position Error: 6.1272005551632145e-09 m
+- Mean Position Error: 4.807889128030726e-05 m
 <!-- IK_POSE_END --> 
 ### Orientation
 <!-- IK_ORIENTATION_START -->
-- Max Orientation Error: 9.992516697738308e-05 rad (0.005725295170894023 °)
-- Min Orientation Error: 9.420976883277917e-06 rad (0.0005397826702370536 °)
-- Average Orientation Error: 4.824796716609746e-05 rad (0.0027644072236980457 °)
+- Max Orientation Error: 9.999125135668851e-05 rad (0.005729081530118168 °)
+- Min Orientation Error: 1.217315894170747e-06 rad (6.974712198305141e-05 °)
+- Average Orientation Error: 4.830070662314941e-05 rad (0.002767428974553298 °)
 <!-- IK_ORIENTATION_END -->
 
 ### Media
@@ -152,9 +152,9 @@ The dimensions and joint arrangements shown above are my estimates created only 
 ### Set up
 
 <!-- VISION_GENERAL_START -->
-- Number of tests: 8 tests
-- Successful tests: 8/8
-- Failed tests: 0/8
+- Number of tests: 125 tests
+- Successful tests: 123/125
+- Failed tests: 2/125
 
 <!-- VISION_GENERAL_END -->
 - Object: sphere2.urdf
@@ -164,14 +164,14 @@ The dimensions and joint arrangements shown above are my estimates created only 
 
 ### Error measurements
 <!-- VISION_ERROR_START -->
-- Max Position Error: 0.0439460870642325 m
-- Min Position Error: 0.0083273240431767 m
-- Mean Position Error: 0.03111319628861415 m
+- Max Position Error: 0.1286419651131267 m
+- Min Position Error: 0.0090625097548517 m
+- Mean Position Error: 0.04569506872180201 m
 <!-- VISION_ERROR_END -->  
 
 ### Results 
 <!-- VISION_RESULTS_START -->
-The mean position error across accepted detections was approximately 3.11 cm. The maximum error of 4.39 cm.
+The mean position error across accepted detections was approximately 4.57 cm. The maximum error of 12.86 cm.
 <!-- VISION_RESULTS_END -->
 
 Increasing the resolution of the camera increased the accuracy of the measurements, but it also made the simulation slower. 

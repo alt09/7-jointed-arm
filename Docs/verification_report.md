@@ -3,7 +3,7 @@
 ## 7-Jointed Robotic Arm Simulation
 
 **Document ID:** VR-001  
-**Version:** 1.0 
+**Version:** 2.0 
 **Status:** Approved   
 **Project:** 7 Jointed Arm  
 **System Type:** Robotic arm simulation and software verification
@@ -57,9 +57,9 @@ The purpose of this project is to develop a 7 jointed robotic arm simulation tha
 
 | Metric | Result |
 |---|---|
-| Total planned test cases | [10250] |
-| Tests executed | [10250] |
-| Tests passed | [10248] |
+| Total planned test cases | [10225] |
+| Tests executed | [10225] |
+| Tests passed | [10223] |
 | Tests failed | [2] |
 | Tests blocked | [0] |
 | Requirements verified | [21] |
@@ -114,9 +114,9 @@ PERF-004 | Settling time | the controller should settle within 0.2 seconds | The
 
 | Defect ID | Test ID | Description | Severity | Resolution | Retest status |
 |---|---|---|---|---|---|
-| DEF-001 | Need-002 | The average vision error is below 10 cm, but it reaches at a max error of 15.5 cm or higher | medium | Vision tuning and complementation with other way to detect the target | Reopened 
+| DEF-001 | Need-002 | The average vision error is below 10 cm, but it reaches at a max error of 12.8 cm or higher | medium | Vision tuning and complementation with other way to detect the target | Reopened 
 | DEF-002 | VIS-001 | The triangulation error is satisfied, but the position error is not | medium | Vision tuning and complementation with other way to detect the target | Reopened
-| DEF-003 | PERF-003 |  max error of 15.5 cm or higher | medium | Vision tuning and complementation with other way to detect the target | Reopened 
+| DEF-003 | PERF-003 |  max error of 12.8 cm or higher | medium | Vision tuning and complementation with other way to detect the target | Reopened 
 
 ## 7. Conclusions 
 
