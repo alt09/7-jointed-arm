@@ -5,7 +5,7 @@ class Constants:
 
     class Simulation:
         SEED = 56  # Default seed value (because of luffy)
-        ENABLE_SIMULATION = False # enable or disable the simulation, if set to False, the tests will run
+        ENABLE_SIMULATION = True # enable or disable the simulation, if set to False, the tests will run
         KIND_OF_TEST = 'kinematics' # 'kinematics' or 'vision' or 'trajectory'
         
         NUMBER_OF_TESTS = {
@@ -21,6 +21,8 @@ class Constants:
         FOV = 35 # Field of View in degrees
         DETECT_COLOR_MAX = [0, 0, 255]  # Bright color for detection
         DETECT_COLOR_MIN = [0, 0, 55]   # Dark color for detection
+        CAMERA_OFFSET_1 = [0,0,-0.2] # Offset for the first camera relative to the end effector
+        CAMERA_OFFSET_2 = [1,0,-0.2] # Offset for the second camera relative to the end effector
 
     class Robot:
 

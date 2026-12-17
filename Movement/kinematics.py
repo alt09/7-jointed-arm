@@ -77,6 +77,7 @@ def inverse_kinematics(target_position,target_orientation,initial_q=None,max_ite
     else:
 
         q = np.asarray(initial_q, dtype=float)
+
     if utils.is_reachable(target_position) is False:
         print("Target position is not reachable.")
         return None
@@ -98,7 +99,6 @@ def inverse_kinematics(target_position,target_orientation,initial_q=None,max_ite
                 return q, i
             
             else:
-
                 return q
         
         # Compute the Jacobian matrix for the current joint angles
@@ -129,7 +129,6 @@ def inverse_kinematics(target_position,target_orientation,initial_q=None,max_ite
     # If the maximum number of iterations is reached without convergence, print a message and return the current joint angles
     print(f"IK did not converge after {max_iterations} iterations. ")
     if max_iterations != 1000:
-
         return q, max_iterations
     
     else:

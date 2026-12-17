@@ -2,8 +2,8 @@ import cv2
 import numpy as np
 import pybullet as p
 import math
+from Utils import utils
 import constants
-
 def get_info_from_camera_image(endeffector_info, viewMatrix1=None, viewMatrix2=None):
     """
     Gets the view matrices, projection matrix, and RGBA images from two cameras based on the end effector's position and orientation.
@@ -25,6 +25,24 @@ def get_info_from_camera_image(endeffector_info, viewMatrix1=None, viewMatrix2=N
 
     return viewMatrix1, viewMatrix2, projectionMatrix, rgba_img1, rgba_img2
 
+def calculate_camera_position(link_info, offset):
+    """
+    Calculates the camera position based on the link's position and orientation, with an optional offset.
+    Args:
+        link_info (list): A list containing the link's position and orientation.
+        offset (list): A list of 3 values representing the offset [x, y, z] to be applied to the camera position.
+    Returns:
+        list: A list of 3 values representing the calculated camera position [x, y, z].
+        list: A list of 3 values representing the calculated camera orientation as a yaw, pitch, and roll.
+    """
+    camera_position, camera_orientation = p.multiplyTransforms(
+        link_info[0],
+        link_info[4],
+        offset,
+        [0, 0, 0, 1]
+    )
+
+    return camera_position, utils.Yaw_pitch_roll_from_quaternion(camera_orientation)
 
 def get_view_matrix(endeffector_info):
     """
@@ -34,34 +52,42 @@ def get_view_matrix(endeffector_info):
     Returns:
         tuple: A tuple containing the view matrices for the two cameras.
     """
+    camera_position1, camera_orientation1 = calculate_camera_position(endeffector_info, constants.Constants.Camera.CAMERA_OFFSET_1)
+    camera_position2, camera_orientation2 = calculate_camera_position(endeffector_info, constants.Constants.Camera.CAMERA_OFFSET_2)
+    
     # Camera 1 Position and Orientation 
     viewMatrix1 = p.computeViewMatrixFromYawPitchRoll(
-        cameraTargetPosition = [
-            endeffector_info[0][0],
-            endeffector_info[0][1],
-            endeffector_info[0][2] - 0.2
-            ],
+        cameraTargetPosition = camera_position1,
         distance = 0.1,
-        yaw = (180 / math.pi) * endeffector_info[1], # RAD to DEG
-        pitch = (180 / math.pi) * endeffector_info[2],
-        roll = (180 / math.pi) * endeffector_info[3],
+        yaw = camera_orientation1[0], # RAD to DEG
+        pitch = camera_orientation1[1],
+        roll = camera_orientation1[2],
         upAxisIndex = 2
     )
 
     # Camera 2 Position and Orientation
     viewMatrix2 = p.computeViewMatrixFromYawPitchRoll(
-        cameraTargetPosition=[
-            endeffector_info[0][0]+1,
-            endeffector_info[0][1],
-            endeffector_info[0][2]-0.2
-            ],
+        cameraTargetPosition=camera_position2,
         distance = 0.1,
-        yaw = (180 / math.pi) * endeffector_info[1], # RAD to DEG
-        pitch = (180 / math.pi) * endeffector_info[2],
-        roll = (180 / math.pi) * endeffector_info[3],
+        yaw = camera_orientation2[0], # RAD to DEG
+        pitch = camera_orientation2[1],
+        roll = camera_orientation2[2],
         upAxisIndex = 2
     )
-    
+    p.addUserDebugLine(
+        lineFromXYZ=camera_position1,
+        lineToXYZ=camera_position1 + np.array([1, 1, 1]),
+        lineColorRGB=[1, 0, 0],
+        lineWidth=2
+    )
+
+    p.addUserDebugLine(
+        lineFromXYZ=camera_position2,
+        lineToXYZ=camera_position2 + np.array([1, 1, 1]),
+        lineColorRGB=[0, 0, 1],
+        lineWidth=2
+    )
+
     return viewMatrix1, viewMatrix2
 
 def get_projection_matrix():
@@ -186,8 +212,6 @@ def center_of_mass(rgba_img, lower_color,upper_color, LoR):
         upper_color (list): The upper bound of the color range for object detection in HSV format.
         LoR (str): A string indicating whether the image is from the left or right camera.
     """
-
-
 
     bgr_img = cv2.cvtColor(rgba_img, cv2.COLOR_RGBA2BGR)
     hsv = cv2.cvtColor(bgr_img, cv2.COLOR_BGR2HSV)

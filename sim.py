@@ -20,7 +20,7 @@ def sim():
     p.setGravity(0, 0, 0)
 
     log = logger.RobotLogger()
-    dt = constants.Constants.Robot.DT  # Simulation time step
+   
     
     #p.loadURDF("plane.urdf")  # load the plane
     arm_id = p.loadURDF("URDF/arm.urdf", basePosition=constants.Constants.Robot.ARM_BASE_POSITION, useFixedBase=True)
@@ -44,7 +44,6 @@ def sim():
             # Camera 1 Position and Orientation 
             endeffector_info = robot_controller.get_end_effector_state(arm_id)
             cam_info = opencv.get_info_from_camera_image(endeffector_info)
-
 
             # Go near a target by 2 m
             last_q_solution, last_target_position,_,__ = dodge.close_to_target(
@@ -80,8 +79,7 @@ def sim():
 
 
             # generate a trajectory from the current joint positions to the goal joint positions
-
-            if q_current is None or q_goal is None:
+            if q_current is None or np.isnan(q_goal).any() :
                 print("Current or goal joint positions are None. Skipping trajectory generation.")
                 robot_controller.stay(arm_id)
                     
@@ -92,16 +90,13 @@ def sim():
                     q_goal=np.array(q_goal),
                     max_velocity=constants.Constants.Robot.JOINT_MAX_VELOCITY,  # max velocity for each joint
                     max_acceleration=constants.Constants.Robot.JOINT_MAX_ACCELERATION,  # max acceleration for each joint
-                    dt=dt
+                    dt=constants.Constants.Robot.DT
                 )
                 # remove the previous R2D2 model if it exists
                 if r2d2_id is not None:
 
                     p.removeBody(r2d2_id)
-                    r2d2_id = None
-                
-                # follow the generated trajectory
-                               
+                    r2d2_id = None                               
 
             # this is a debug line to visualize the distance between the end effector and the last known target position
                 if last_target_position is not None:
@@ -130,10 +125,13 @@ def sim():
                         target_position=last_target_position.tolist() if last_target_position is not None else robot_controller.get_end_effector_state(arm_id)[0],  # Log the last known target position or the end effector position if no target is known
                         end_time=100.0  # Stop logging after 100 seconds 
                     )
+
+                # follow the generated trajectory
                 trajectory.follow_trajectory(arm_id, traj)  
+
     finally:  
 
         # Close the logger and plot the joint data
         log.close()
         print("Simulation ended. Generating plots...")
-        plot.plot_joint_data(log.file.name) # TODO: change this to plot  not logger 
+        plot.plot_joint_data(log.file.name) 

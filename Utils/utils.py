@@ -260,7 +260,7 @@ def is_reachable(target_position):
     """
 
     distance = np.linalg.norm(target_position)
-
+    
     # Check if the distance to the target position is within the robot's reach
     if distance > 7.0: 
         return False

@@ -63,7 +63,7 @@ def get_end_effector_state(arm_id):
     Args:
         arm_id (int): The ID of the robotic arm in the PyBullet simulation.
     Returns:
-        list: A list of 2 values [End_effector_position, End_effector_orientation] representing the current position and orientation of the end effector.
+        list: A list containing the position [x, y, z], yaw, pitch, roll, and quaternion of the end effector.
     """
 
     end_effector_state = p.getLinkState(arm_id, constants.Constants.Robot.END_EFFECTOR_LINK_INDEX)
@@ -72,8 +72,8 @@ def get_end_effector_state(arm_id):
     yaw, pitch, roll = utils.Yaw_pitch_roll_from_quaternion(quaternion)
 
     # Calculate the forward kinematics to find the position of the end effector
-    end_effector_info = [end_effector_state[4],yaw,pitch,roll]  # Position is at index 4
-
+    end_effector_info = [end_effector_state[4],yaw,pitch,roll,quaternion]  # Position is at index 4
+    
     return end_effector_info
 
 def auto_aim(target_3Dposition,viewMatrix1,viewMatrix2):
@@ -178,7 +178,7 @@ def stay(arm_id):
     Args:
         arm_id (int): The ID of the robotic arm in the PyBullet simulation.
     """
-
+    
     for i in range(constants.Constants.Robot.END_EFFECTOR_LINK_INDEX+1):
 
         set_joint_velocities(i, 0, arm_id)
