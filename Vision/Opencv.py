@@ -4,26 +4,31 @@ import pybullet as p
 import math
 from Utils import utils
 import constants
-def get_info_from_camera_image(endeffector_info, viewMatrix1=None, viewMatrix2=None):
+
+def get_info_from_camera_image(endeffector_info, viewMatrix1=None, viewMatrix2=None, viewMatrix3=None, viewMatrix4=None):
     """
     Gets the view matrices, projection matrix, and RGBA images from two cameras based on the end effector's position and orientation.
     Args:
         endeffector_info (list): A list containing the end effector's position and orientation.
         viewMatrix1 (list, optional): The view matrix of the first camera. If provided, it will be used directly. If not provided, it will be computed based on the end effector's position and orientation.
         viewMatrix2 (list, optional): The view matrix of the second camera. If provided, it will be used directly. If not provided, it will be computed based on the end effector's position and orientation.
+        viewMatrix3 (list, optional): The view matrix of the third camera. If provided, it will be used directly. If not provided, it will be computed based on the end effector's position and orientation.
+        viewMatrix4 (list, optional): The view matrix of the fourth camera. If provided, it will be used directly. If not provided, it will be computed based on the end effector's position and orientation.
     Returns:
         tuple: A tuple containing the view matrices for both cameras, the projection matrix, and the RGBA images from both cameras.
     """
     if endeffector_info is not None:
 
-        viewMatrix1, viewMatrix2 = get_view_matrix(endeffector_info)
+        viewMatrix1, viewMatrix2, viewMatrix3, viewMatrix4 = get_view_matrix(endeffector_info)
 
     projectionMatrix = get_projection_matrix()
-    img_arr1, img_arr2 = get_camera_images(viewMatrix1, viewMatrix2, projectionMatrix)
+    img_arr1, img_arr2, img_arr3, img_arr4 = get_camera_images(viewMatrix1, viewMatrix2,viewMatrix3, viewMatrix4, projectionMatrix)
     rgba_img1 = extract_rgba_image(img_arr1)
     rgba_img2 = extract_rgba_image(img_arr2)
+    rgba_img3 = extract_rgba_image(img_arr3)
+    rgba_img4 = extract_rgba_image(img_arr4)
 
-    return viewMatrix1, viewMatrix2, projectionMatrix, rgba_img1, rgba_img2
+    return viewMatrix1, viewMatrix2, viewMatrix3, viewMatrix4, projectionMatrix, rgba_img1, rgba_img2, rgba_img3, rgba_img4
 
 def calculate_camera_position(link_info, offset):
     """
@@ -54,6 +59,8 @@ def get_view_matrix(endeffector_info):
     """
     camera_position1, camera_orientation1 = calculate_camera_position(endeffector_info, constants.Constants.Camera.CAMERA_OFFSET_1)
     camera_position2, camera_orientation2 = calculate_camera_position(endeffector_info, constants.Constants.Camera.CAMERA_OFFSET_2)
+    camera_position3, camera_orientation3 = calculate_camera_position(endeffector_info, constants.Constants.Camera.CAMERA_OFFSET_3)
+    camera_position4, camera_orientation4 = calculate_camera_position(endeffector_info, constants.Constants.Camera.CAMERA_OFFSET_4)
     
     # Camera 1 Position and Orientation 
     viewMatrix1 = p.computeViewMatrixFromYawPitchRoll(
@@ -74,6 +81,26 @@ def get_view_matrix(endeffector_info):
         roll = camera_orientation2[2],
         upAxisIndex = 2
     )
+
+    # Camera 3 Position and Orientation
+    viewMatrix3 = p.computeViewMatrixFromYawPitchRoll(
+        cameraTargetPosition=camera_position3,
+        distance = 0.1,
+        yaw = camera_orientation3[0], # RAD to DEG
+        pitch = camera_orientation3[1],
+        roll = camera_orientation3[2],
+        upAxisIndex = 2
+    )
+
+    # Camera 4 Position and Orientation
+    viewMatrix4 = p.computeViewMatrixFromYawPitchRoll(
+        cameraTargetPosition=camera_position4,
+        distance = 0.1,
+        yaw = camera_orientation4[0], # RAD to DEG
+        pitch = camera_orientation4[1],
+        roll = camera_orientation4[2],
+        upAxisIndex = 2
+    )
     p.addUserDebugLine(
         lineFromXYZ=camera_position1,
         lineToXYZ=camera_position1 + np.array([1, 1, 1]),
@@ -88,7 +115,21 @@ def get_view_matrix(endeffector_info):
         lineWidth=2
     )
 
-    return viewMatrix1, viewMatrix2
+    p.addUserDebugLine(
+        lineFromXYZ=camera_position3,
+        lineToXYZ=camera_position3 + np.array([1, 1, 1]),
+        lineColorRGB=[0, 1, 0],
+        lineWidth=2
+    )
+
+    p.addUserDebugLine(
+        lineFromXYZ=camera_position4,
+        lineToXYZ=camera_position4 + np.array([1, 1, 1]),
+        lineColorRGB=[1, 1, 0],
+        lineWidth=2
+    )
+
+    return viewMatrix1, viewMatrix2, viewMatrix3, viewMatrix4
 
 def get_projection_matrix():
     """
@@ -107,22 +148,24 @@ def get_projection_matrix():
 
     return projectionMatrix
 
-def get_camera_images(viewMatrix1, viewMatrix2, projectionMatrix, endeffector_info=None):
+def get_camera_images(viewMatrix1, viewMatrix2, viewMatrix3, viewMatrix4, projectionMatrix, endeffector_info=None):
     """
-    Captures images from two cameras based on their view matrices and the projection matrix.
+    Captures images from four cameras based on their view matrices and the projection matrix.
     Args:
         viewMatrix1 (list): The view matrix of the first camera.
         viewMatrix2 (list): The view matrix of the second camera.
-        projectionMatrix (list): The projection matrix used for both cameras.
+        viewMatrix3 (list): The view matrix of the third camera.
+        viewMatrix4 (list): The view matrix of the fourth camera.
+        projectionMatrix (list): The projection matrix used for all cameras.
         endeffector_info (list, optional): A list containing the end effector's position and orientation. 
             If provided, it will be used to compute the view matrices for both cameras. If not provided, the view matrices must be provided directly.
     Returns:
         tuple: A tuple containing the images captured from both cameras.
     """
     # If endeffector_info is provided, compute the view matrices for both cameras
-    if viewMatrix1 is None and viewMatrix2 is None:
+    if viewMatrix1 is None and viewMatrix2 is None and viewMatrix3 is None and viewMatrix4 is None:
        
-        viewMatrix1, viewMatrix2 = get_view_matrix(endeffector_info)
+        viewMatrix1, viewMatrix2, viewMatrix3, viewMatrix4 = get_view_matrix(endeffector_info)
    
     # Get camera images from both cameras
     img_arr1 = p.getCameraImage(
@@ -139,8 +182,20 @@ def get_camera_images(viewMatrix1, viewMatrix2, projectionMatrix, endeffector_in
         projectionMatrix=projectionMatrix,
         renderer=p.ER_BULLET_HARDWARE_OPENGL
     )
+    img_arr3 = p.getCameraImage(
+        constants.Constants.Camera.WIDTH, constants.Constants.Camera.HEIGHT,
+        viewMatrix=viewMatrix3,
+        projectionMatrix=projectionMatrix,
+        renderer=p.ER_BULLET_HARDWARE_OPENGL
+    )
+    img_arr4 = p.getCameraImage(
+        constants.Constants.Camera.WIDTH, constants.Constants.Camera.HEIGHT,
+        viewMatrix=viewMatrix4,
+        projectionMatrix=projectionMatrix,
+        renderer=p.ER_BULLET_HARDWARE_OPENGL
+    )
 
-    return img_arr1, img_arr2
+    return img_arr1, img_arr2, img_arr3, img_arr4
 
 def extract_rgba_image(img_arr):
     """
@@ -167,6 +222,8 @@ def show_center_of_mass(endeffector_info, lower_color, upper_color):
         get_camera_images(
             viewMatrix1 = None,
             viewMatrix2 = None,
+            viewMatrix3 = None,
+            viewMatrix4 = None,
             projectionMatrix = get_projection_matrix(),
             endeffector_info = endeffector_info
             )[0]
@@ -176,13 +233,37 @@ def show_center_of_mass(endeffector_info, lower_color, upper_color):
         get_camera_images(
             viewMatrix1 = None,
             viewMatrix2 = None,
+            viewMatrix3 = None,
+            viewMatrix4 = None,
             projectionMatrix = get_projection_matrix(),
             endeffector_info = endeffector_info
             )[1]
         )
+    rgba_img3 = extract_rgba_image(
+        get_camera_images(
+            viewMatrix1 = None,
+            viewMatrix2 = None,
+            viewMatrix3 = None,
+            viewMatrix4 = None,
+            projectionMatrix = get_projection_matrix(),
+            endeffector_info = endeffector_info
+            )[2]
+        )
+    rgba_img4 = extract_rgba_image(
+        get_camera_images(
+            viewMatrix1 = None,
+            viewMatrix2 = None,
+            viewMatrix3 = None,
+            viewMatrix4 = None,
+            projectionMatrix = get_projection_matrix(),
+            endeffector_info = endeffector_info
+            )[3]
+        )
     
     center_of_mass(rgba_img1, lower_color, upper_color, "Left")
     center_of_mass(rgba_img2, lower_color, upper_color, "Right")
+    center_of_mass(rgba_img3, lower_color, upper_color, "Front")
+    center_of_mass(rgba_img4, lower_color, upper_color, "Back")
 
 def moments(rgba_img,lower_color,upper_color):
     """
@@ -238,21 +319,7 @@ def center_of_mass(rgba_img, lower_color,upper_color, LoR):
 
         return None
 
-def test_new_cameras(rgba_img):
-    """
-    Tests the new cameras by displaying their feeds.
-    Args:
-        rgba_img (numpy.ndarray): The RGBA image from the camera.
-    """
-
-    bgr_img = cv2.cvtColor(rgba_img, cv2.COLOR_RGBA2BGR)
-    cv2.imshow("Camera Feed 2", bgr_img)
-
-    if cv2.waitKey(1) & 0xFF == ord('q'):
-
-        return None
-
-def target_3d_pose(view_matrix_1,view_matrix_2,projectionMatrix,rgba_img1,rgba_img2,lower_color,upper_color): 
+def target_3d_pose(view_matrix_1,view_matrix_2,view_matrix_3,view_matrix_4,projectionMatrix,rgba_img1,rgba_img2,rgba_img3,rgba_img4,lower_color,upper_color): 
     """
     Computes the 3D position of a target object based on its 2D positions in two camera images (in the Camera coordinate system).
     Args:
@@ -271,44 +338,34 @@ def target_3d_pose(view_matrix_1,view_matrix_2,projectionMatrix,rgba_img1,rgba_i
 
     M1=moments(rgba_img1, lower_color, upper_color)
     M2=moments(rgba_img2, lower_color, upper_color)
+    M3=moments(rgba_img3, lower_color, upper_color)
+    M4=moments(rgba_img4, lower_color, upper_color)
 
-    if M1["m00"] != 0 and M2["m00"] != 0:
-
-        u1 = M1["m10"] / M1["m00"]
-        v1 = M1["m01"] / M1["m00"]
+    moments_list = [M1, M2, M3, M4]
+    view_matrices = [view_matrix_1, view_matrix_2, view_matrix_3, view_matrix_4]
+    camera_positions = []
+    ray_directions = []
+    
+    for i in range(len(moments_list)):   
         
-        C1 = camera_pose_from_view_matrix(view_matrix_1)[0]
-        C2 = camera_pose_from_view_matrix(view_matrix_2)[0]
+        if moments_list[i]["m00"] == 0:
+    
+            print(f"No object detected in camera {i+1}")
+            view_matrices[i] = None
+            moments_list[i] = None
 
-        u2 = M2["m10"] / M2["m00"]
-        v2 = M2["m01"] / M2["m00"]
+        if moments_list[i] is not None:
 
-        D1 = pixel_to_world_ray(u1, v1, view_matrix_1, projectionMatrix, constants.Constants.Camera.WIDTH, constants.Constants.Camera.HEIGHT)
-        D2 = pixel_to_world_ray(u2, v2, view_matrix_2, projectionMatrix, constants.Constants.Camera.WIDTH, constants.Constants.Camera.HEIGHT)
+            u = moments_list[i]["m10"] / moments_list[i]["m00"]
+            v = moments_list[i]["m01"] / moments_list[i]["m00"]
+            C = camera_pose_from_view_matrix(view_matrices[i])[0]
+            D = pixel_to_world_ray(u, v, view_matrices[i], projectionMatrix, constants.Constants.Camera.WIDTH, constants.Constants.Camera.HEIGHT)
+            camera_positions.append(C)
+            ray_directions.append(D)
 
-        w0 = C1 - C2
-
-        a = np.dot(D1, D1)
-        b = np.dot(D1, D2)
-        c = np.dot(D2, D2)  
-        d = np.dot(D1, w0)
-        e = np.dot(D2, w0)
-
-        denominator = a * c - b * b
-
-        if abs(denominator) < 1e-8:
-
-            return None
-        
-        t = (b * e - c * d) / denominator
-        s = (a * e - b * d) / denominator
-
-        point1 = C1 + t * D1
-        point2 = C2 + s * D2
-        target_position = (point1 + point2) / 2
-        triangulation_error = np.linalg.norm(point1 - point2)
-
-        return target_position, triangulation_error
+    target_position = multi_ray_least_squares(camera_positions, ray_directions)
+    print("Target position:", target_position)
+    return target_position
 
 def camera_pose_from_view_matrix(viewMatrix):
     """
@@ -365,3 +422,34 @@ def pixel_to_world_ray(u,v,view_matrix,projection_matrix,width,height):
     ray /= np.linalg.norm(ray)
 
     return ray
+
+def multi_ray_least_squares(camera_positions, ray_directions):
+    """
+    Computes the least squares intersection point of multiple rays defined by their camera positions and ray directions.
+    Args:
+        camera_positions (list): A list of camera positions (numpy arrays) in 3D space.
+        ray_directions (list): A list of ray directions (numpy arrays) corresponding to each camera position.
+    Returns:
+        numpy.ndarray: The least squares intersection point of the rays in 3D space.
+    """
+    A = np.zeros((3, 3))
+    b = np.zeros(3)
+
+    I = np.eye(3)
+
+    for C, D in zip(camera_positions, ray_directions):
+
+        D = D / np.linalg.norm(D)
+
+        projection_matrix = I - np.outer(D, D)
+
+        A += projection_matrix
+        b += projection_matrix @ C
+
+    if np.linalg.cond(A) > 1e10:
+        
+        return None
+    
+    intersection_point = np.linalg.solve(A, b)
+
+    return intersection_point # Man pressing tab in vs code should be consider cheating I JUST TIPED THE NAME OF THE FUNCTION AND IT COMPLETED IT FOR ME

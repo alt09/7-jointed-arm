@@ -5,12 +5,15 @@ import constants
 import numpy as np
 
 
-def close_to_target(viewMatrix1, viewMatrix2, projectionMatrix, rgba_img1, rgba_img2, arm_id, last_q_solution, last_target_position, endeffector_info, separation=2, test_pose=None):
+
+def close_to_target(viewMatrix1, viewMatrix2, viewMatrix3, viewMatrix4, projectionMatrix, rgba_img1, rgba_img2, rgba_img3, rgba_img4, arm_id, last_q_solution, last_target_position, endeffector_info, separation=2, test_pose=None):
     """
     Determines if the end effector is close to the target.
     Args:
         viewMatrix1 (list): The view matrix of the first camera.
         viewMatrix2 (list): The view matrix of the second camera.
+        viewMatrix3 (list): The view matrix of the third camera.
+        viewMatrix4 (list): The view matrix of the fourth camera.
         projectionMatrix (list): The projection matrix used for both cameras.
         rgba_img1 (numpy.ndarray): The RGBA image from the first camera.
         rgba_img2 (numpy.ndarray): The RGBA image from the second camera.
@@ -35,9 +38,13 @@ def close_to_target(viewMatrix1, viewMatrix2, projectionMatrix, rgba_img1, rgba_
     caminfo = opencv.target_3d_pose(
         viewMatrix1,
         viewMatrix2,
+        viewMatrix3,
+        viewMatrix4,
         projectionMatrix,
         rgba_img1,
         rgba_img2,
+        rgba_img3,
+        rgba_img4,
         constants.Constants.Camera.DETECT_COLOR_MIN,
         constants.Constants.Camera.DETECT_COLOR_MAX
     )
@@ -124,16 +131,20 @@ def close_to_target(viewMatrix1, viewMatrix2, projectionMatrix, rgba_img1, rgba_
 
         return last_q_solution, last_target_position, is_close, is_seeing_target
 
-def approach(viewMatrix1, viewMatrix2, projectionMatrix, rgba_img1, rgba_img2, arm_id, last_q_solution, last_target_position, endeffector_info):
+def approach(viewMatrix1, viewMatrix2, viewMatrix3, viewMatrix4, projectionMatrix, rgba_img1, rgba_img2, rgba_img3, rgba_img4, arm_id, last_q_solution, last_target_position, endeffector_info):
 
     """
     Approaches the target based on the camera views and the current state of the robot arm.
     Args:
         viewMatrix1 (list): The view matrix of the first camera.
         viewMatrix2 (list): The view matrix of the second camera.
+        viewMatrix3 (list): The view matrix of the third camera.
+        viewMatrix4 (list): The view matrix of the fourth camera.
         projectionMatrix (list): The projection matrix used for both cameras.
         rgba_img1 (numpy.ndarray): The RGBA image from the first camera.
         rgba_img2 (numpy.ndarray): The RGBA image from the second camera.
+        rgba_img3 (numpy.ndarray): The RGBA image from the third camera.
+        rgba_img4 (numpy.ndarray): The RGBA image from the fourth camera.
         arm_id (int): The ID of the robot arm.
         last_q_solution (list): The last known joint angles of the robot arm.
         last_target_position (list): The last known position of the target.
@@ -143,9 +154,13 @@ def approach(viewMatrix1, viewMatrix2, projectionMatrix, rgba_img1, rgba_img2, a
     n, a, is_close, is_seeing_target = close_to_target(
         viewMatrix1,
         viewMatrix2,
+        viewMatrix3,
+        viewMatrix4,
         projectionMatrix,
         rgba_img1,
         rgba_img2,
+        rgba_img3,
+        rgba_img4,
         arm_id,
         last_q_solution,
         last_target_position,

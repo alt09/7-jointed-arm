@@ -52,6 +52,10 @@ def sim():
                 cam_info[2],
                 cam_info[3],
                 cam_info[4],
+                cam_info[5],
+                cam_info[6],
+                cam_info[7],
+                cam_info[8],
                 arm_id,
                 last_q_solution,
                 last_target_position,
@@ -110,21 +114,21 @@ def sim():
                         physicsClientId = 0
                     )
 
-                for i in range(7):
-                    actual_position = q_current[i]
-                    actual_velocity = qdot_current[i]
+                # for i in range(7):
+                #     actual_position = q_current[i]
+                #     actual_velocity = qdot_current[i]
 
-                    desired_position = q_goal[i]
+                #     desired_position = q_goal[i]
 
-                    log.log_joint(
-                        joint=i,
-                        desired_position=desired_position,
-                        actual_position=actual_position,
-                        actual_velocity=actual_velocity,
-                        additional_info=robot_controller.get_end_effector_state(arm_id)[0],  # Log the end effector position as additional info
-                        target_position=last_target_position.tolist() if last_target_position is not None else robot_controller.get_end_effector_state(arm_id)[0],  # Log the last known target position or the end effector position if no target is known
-                        end_time=100.0  # Stop logging after 100 seconds 
-                    )
+                #     log.log_joint(
+                #         joint=i,
+                #         desired_position=desired_position,
+                #         actual_position=actual_position,
+                #         actual_velocity=actual_velocity,
+                #         additional_info=robot_controller.get_end_effector_state(arm_id)[0],  # Log the end effector position as additional info
+                #         target_position=last_target_position.tolist() if last_target_position is not None else robot_controller.get_end_effector_state(arm_id)[0],  # Log the last known target position or the end effector position if no target is known
+                #         end_time=100.0  # Stop logging after 100 seconds 
+                #     )
 
                 # follow the generated trajectory
                 trajectory.follow_trajectory(arm_id, traj)  
@@ -132,6 +136,6 @@ def sim():
     finally:  
 
         # Close the logger and plot the joint data
-        log.close()
+        # log.close()
         print("Simulation ended. Generating plots...")
-        plot.plot_joint_data(log.file.name) 
+        # plot.plot_joint_data(log.file.name) 

@@ -23,6 +23,8 @@ class Constants:
         DETECT_COLOR_MIN = [0, 0, 55]   # Dark color for detection
         CAMERA_OFFSET_1 = [0,0,-0.2] # Offset for the first camera relative to the end effector
         CAMERA_OFFSET_2 = [1,0,-0.2] # Offset for the second camera relative to the end effector
+        CAMERA_OFFSET_3 = [-1,0,-0.2] # Offset for the third camera relative to the end effector
+        CAMERA_OFFSET_4 = [0,1,-0.2] # Offset for the fourth camera relative to the end effector
 
     class Robot:
 
