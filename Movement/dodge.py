@@ -50,55 +50,51 @@ def close_to_target(viewMatrix1, viewMatrix2, viewMatrix3, viewMatrix4, projecti
     )
 
     if caminfo is not None:
-
-        if caminfo[1] < 0.05: # 0.05 is the triangulation error threshold, if the error is less than this value, we consider the target to be detected
             
-            pose = caminfo[0]
+        pose = caminfo
 
-            print("Target pose:", pose)
-            print("Triangulation error:", caminfo[1])
+        print("Target pose:", pose)
+        print("Triangulation error:", caminfo[1])
 
-            current_position = np.array(endeffector_info[0])
-            position_error = np.linalg.norm(current_position - np.array(pose))
+        current_position = np.array(endeffector_info[0])
+        position_error = np.linalg.norm(current_position - np.array(pose))
 
-            print(f"Position error: {position_error:.4f} m")
+        print(f"Position error: {position_error:.4f} m")
 
-            if position_error < separation:
+        if position_error < separation:
 
-                # is close and can see the target
-                print("End effector is close to target.")
-                is_close = True
-                is_seeing_target = True
+            # is close and can see the target
+            print("End effector is close to target.")
+            is_close = True
+            is_seeing_target = True
 
-                return last_q_solution, pose, is_close, is_seeing_target
-
-            else:
-
-                # is not close to target, but can see it
-                print("End effector is not close to target.")
-
-                yaw, pitch = robot_controller.auto_aim(pose, viewMatrix1, viewMatrix2)
-                roll = np.radians(0)
-                target_orientation = utils.rpy_rotation(roll, pitch, yaw)
-
-                if arm_id is None:
-                    print("Arm ID is None. Cannot compute inverse kinematics.")
-                    return last_q_solution, pose, is_close, is_seeing_target
-                q_solution = kinematics.inverse_kinematics(pose,target_orientation,robot_controller.get_current_joint_positions(arm_id))
-                last_q_solution = q_solution
-                last_target_position = pose
-
-                is_close = False
-                is_seeing_target = True
-
-                return last_q_solution, last_target_position, is_close, is_seeing_target
+            print("case 1")
+            return last_q_solution, pose, is_close, is_seeing_target
 
         else:
 
-            # is not close to target, and cannot see it
-            print("Triangulation error too high.")
+            # is not close to target, but can see it
+            print("End effector is not close to target.")
 
+            yaw, pitch = robot_controller.auto_aim(pose, viewMatrix1, viewMatrix2)
+            roll = np.radians(0)
+            target_orientation = utils.rpy_rotation(roll, pitch, yaw)
+
+            if arm_id is None:
+                print("Arm ID is None. Cannot compute inverse kinematics.")
+                print("case 2")
+                return last_q_solution, pose, is_close, is_seeing_target
+            q_solution = kinematics.inverse_kinematics(pose,target_orientation,robot_controller.get_current_joint_positions(arm_id))
+            last_q_solution = q_solution
+            last_target_position = pose
+
+            is_close = False
+            is_seeing_target = True
+
+            print("case 3")
             return last_q_solution, last_target_position, is_close, is_seeing_target
+
+
     else:
 
         if last_q_solution is not None and last_target_position is not None:
@@ -128,7 +124,8 @@ def close_to_target(viewMatrix1, viewMatrix2, viewMatrix3, viewMatrix4, projecti
             print("No target and no last known target.")
             is_close = False
             is_seeing_target = False
-
+        
+        print("case 4")
         return last_q_solution, last_target_position, is_close, is_seeing_target
 
 def approach(viewMatrix1, viewMatrix2, viewMatrix3, viewMatrix4, projectionMatrix, rgba_img1, rgba_img2, rgba_img3, rgba_img4, arm_id, last_q_solution, last_target_position, endeffector_info):

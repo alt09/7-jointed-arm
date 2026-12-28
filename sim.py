@@ -24,7 +24,7 @@ def sim():
     
     #p.loadURDF("plane.urdf")  # load the plane
     arm_id = p.loadURDF("URDF/arm.urdf", basePosition=constants.Constants.Robot.ARM_BASE_POSITION, useFixedBase=True)
-    r2d2_id = p.loadURDF("r2d2.urdf", basePosition=constants.Constants.Robot.R2D2_BASE_POSITION, useFixedBase=False)
+    r2d2_id = p.loadURDF("r2d2.urdf", basePosition=constants.Constants.Robot.R2D2_BASE_POSITION, useFixedBase=True)
 
     # Disable default motor control for all joints
     for joint_index in range(7):
@@ -83,7 +83,7 @@ def sim():
 
 
             # generate a trajectory from the current joint positions to the goal joint positions
-            if q_current is None or np.isnan(q_goal).any() :
+            if q_current is None or q_goal is None:
                 print("Current or goal joint positions are None. Skipping trajectory generation.")
                 robot_controller.stay(arm_id)
                     
@@ -114,28 +114,27 @@ def sim():
                         physicsClientId = 0
                     )
 
-                # for i in range(7):
-                #     actual_position = q_current[i]
-                #     actual_velocity = qdot_current[i]
+                for i in range(7):
+                    actual_position = q_current[i]
+                    actual_velocity = qdot_current[i]
 
-                #     desired_position = q_goal[i]
+                    desired_position = q_goal[i]
 
-                #     log.log_joint(
-                #         joint=i,
-                #         desired_position=desired_position,
-                #         actual_position=actual_position,
-                #         actual_velocity=actual_velocity,
-                #         additional_info=robot_controller.get_end_effector_state(arm_id)[0],  # Log the end effector position as additional info
-                #         target_position=last_target_position.tolist() if last_target_position is not None else robot_controller.get_end_effector_state(arm_id)[0],  # Log the last known target position or the end effector position if no target is known
-                #         end_time=100.0  # Stop logging after 100 seconds 
-                #     )
-
-                # follow the generated trajectory
+                    log.log_joint(
+                        joint=i,
+                        desired_position=desired_position,
+                        actual_position=actual_position,
+                        actual_velocity=actual_velocity,
+                        additional_info=robot_controller.get_end_effector_state(arm_id)[0],  # Log the end effector position as additional info
+                        target_position=last_target_position.tolist() if last_target_position is not None else robot_controller.get_end_effector_state(arm_id)[0],  # Log the last known target position or the end effector position if no target is known
+                        end_time=5.0  # Stop logging after 100 seconds 
+                    )
                 trajectory.follow_trajectory(arm_id, traj)  
 
+                # follow the generated trajectory
     finally:  
 
         # Close the logger and plot the joint data
-        # log.close()
+        log.close()
         print("Simulation ended. Generating plots...")
-        # plot.plot_joint_data(log.file.name) 
+        plot.plot_joint_data(log.file.name) 
