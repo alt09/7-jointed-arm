@@ -153,8 +153,8 @@ The dimensions and joint arrangements shown above are my estimates created only 
 
 <!-- VISION_GENERAL_START -->
 - Number of tests: 125 tests
-- Successful tests: 124/125
-- Failed tests: 1/125
+- Successful tests: 125/125
+- Failed tests: 0/125
 
 <!-- VISION_GENERAL_END -->
 - Object: sphere2.urdf
@@ -164,14 +164,14 @@ The dimensions and joint arrangements shown above are my estimates created only 
 
 ### Error measurements
 <!-- VISION_ERROR_START -->
-- Max Position Error: 0.1080355479906295 m
-- Min Position Error: 0.0070904405875517 m
-- Mean Position Error: 0.0457991885674821 m
+- Max Position Error: 0.0982629875168598 m
+- Min Position Error: 0.0142176845468484 m
+- Mean Position Error: 0.043131075375401916 m
 <!-- VISION_ERROR_END -->  
 
 ### Results 
 <!-- VISION_RESULTS_START -->
-The mean position error across accepted detections was approximately 4.58 cm. The maximum error of 10.80 cm.
+The mean position error across accepted detections was approximately 4.31 cm. The maximum error of 9.83 cm.
 <!-- VISION_RESULTS_END -->
 
 Increasing the resolution of the camera increased the accuracy of the measurements, but it also made the simulation slower. 
