@@ -6,7 +6,7 @@ class Constants:
     class Simulation:
         SEED = 56  # Default seed value (because of luffy)
         ENABLE_SIMULATION = True # enable or disable the simulation, if set to False, the tests will run
-        KIND_OF_TEST = 'kinematics' # 'kinematics' or 'vision' or 'trajectory'
+        KIND_OF_TEST = 'vision' # 'kinematics' or 'vision' or 'trajectory'
         
         NUMBER_OF_TESTS = {
             'kinematics': 10000,
@@ -25,7 +25,7 @@ class Constants:
         CAMERA_OFFSET_2 = [1,0,-0.2] # Offset for the second camera relative to the end effector
         CAMERA_OFFSET_3 = [-1,0,-0.2] # Offset for the third camera relative to the end effector
         CAMERA_OFFSET_4 = [0,1,-0.2] # Offset for the fourth camera relative to the end effector
-
+        NUMBER_OF_CAMERAS = 4 # Number of cameras used for detection
     class Robot:
 
         ARM_BASE_POSITION = [0, 0, 0] # Base positions for the robot

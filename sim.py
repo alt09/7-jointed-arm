@@ -50,12 +50,6 @@ def sim():
                 cam_info[0],
                 cam_info[1],
                 cam_info[2],
-                cam_info[3],
-                cam_info[4],
-                cam_info[5],
-                cam_info[6],
-                cam_info[7],
-                cam_info[8],
                 arm_id,
                 last_q_solution,
                 last_target_position,
@@ -63,7 +57,7 @@ def sim():
             )
 
             # get the yaw and pitch angles to aim the camera at the target
-            yaw, pitch = robot_controller.auto_aim(last_target_position, cam_info[0], cam_info[1])
+            yaw, pitch = robot_controller.auto_aim(last_target_position, cam_info[0])
             roll = np.radians(0)
             target_orientation = utils.rpy_rotation(roll, pitch, yaw)
 

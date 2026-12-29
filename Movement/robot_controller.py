@@ -76,16 +76,15 @@ def get_end_effector_state(arm_id):
     
     return end_effector_info
 
-def auto_aim(target_3Dposition,viewMatrix1,viewMatrix2):
+def auto_aim(target_3Dposition,view_matrices):
     """
     Returns the yaw, pitch, and roll angles needed to aim at a target 3D position from the average camera pose.
     Args:
         target_3Dposition (list): A list of 3 coordinates [x, y, z] representing the target position in 3D space.
-        viewMatrix1 (list): The view matrix of the first camera.
-        viewMatrix2 (list): The view matrix of the second camera.
+        view_matrices (list): A list of view matrices for the cameras.
     """
 
-    avg_camera_pose = (opencv.camera_pose_from_view_matrix(viewMatrix1)[0] + opencv.camera_pose_from_view_matrix(viewMatrix2)[0]) / 2  # Get the average camera pose from the two view matrices
+    avg_camera_pose = (opencv.camera_pose_from_view_matrix(view_matrices[0])[0] + opencv.camera_pose_from_view_matrix(view_matrices[1])[0]) / 2  # Get the average camera pose from the two view matrices
     d = target_3Dposition - avg_camera_pose  # Calculate the direction vector from the average camera position to the target position
     target_yaw = math.atan2(d[0], d[1])  # Calculate the yaw angle
     target_pitch = math.atan2(d[2], math.sqrt(d[0] ** 2 + d[1] ** 2))  # Calculate the pitch angle
@@ -95,15 +94,14 @@ def auto_aim(target_3Dposition,viewMatrix1,viewMatrix2):
     return target_yaw, target_pitch
 
 
-def go_to_target_with_IK(viewMatrix1,viewMatrix2,projectionMatrix,rgba_img1,rgba_img2,arm_id,last_q_solution):
+
+def go_to_target_with_IK(viewMatrices, projectionMatrix, rgba_imgs, arm_id, last_q_solution):
     """
     Moves the robotic arm to a target position detected by the cameras using inverse kinematics.
     Args:
-        viewMatrix1 (list): The view matrix of the first camera.
-        viewMatrix2 (list): The view matrix of the second camera.
+        viewMatrices (list): A list of view matrices for the cameras.
         projectionMatrix (list): The projection matrix used for both cameras.
-        rgba_img1 (numpy.ndarray): The RGBA image from the first camera.
-        rgba_img2 (numpy.ndarray): The RGBA image from the second camera.
+        rgba_imgs (list): A list of RGBA images from the cameras.
         arm_id (int): The ID of the robotic arm in the PyBullet simulation.
         last_q_solution (list): The last known joint angles of the robotic arm.
     Returns:
@@ -111,21 +109,17 @@ def go_to_target_with_IK(viewMatrix1,viewMatrix2,projectionMatrix,rgba_img1,rgba
     """
 
     if opencv.target_3d_pose(
-        viewMatrix1,
-        viewMatrix2,
+        viewMatrices,
         projectionMatrix,
-        rgba_img1,
-        rgba_img2,
+        rgba_imgs,
         constants.Constants.Camera.DETECT_COLOR_MIN,
         constants.Constants.Camera.DETECT_COLOR_MAX
     ) is not None:
 
         caminfo = opencv.target_3d_pose(
-            viewMatrix1,
-            viewMatrix2,
+            viewMatrices,
             projectionMatrix,
-            rgba_img1,
-            rgba_img2,
+            rgba_imgs,
             constants.Constants.Camera.DETECT_COLOR_MIN,
             constants.Constants.Camera.DETECT_COLOR_MAX
         )
@@ -135,7 +129,7 @@ def go_to_target_with_IK(viewMatrix1,viewMatrix2,projectionMatrix,rgba_img1,rgba
             pose = caminfo[0]
             print("Target pose",pose)
 
-            yaw, pitch = auto_aim(pose,viewMatrix1,viewMatrix2)
+            yaw, pitch = auto_aim(pose,viewMatrices)
             roll = np.radians(0)
 
 

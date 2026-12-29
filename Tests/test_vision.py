@@ -31,14 +31,13 @@ def test_vision(number_of_tests=8):
     for i in range(size):
         for j in range(size):
             for k in range(size):
-                r2d2_id = p.loadURDF("sphere2.urdf", basePosition=(j-size/2, i+11, k-size/2), useFixedBase=True)
+                r2d2_id = p.loadURDF("sphere2.urdf", basePosition=(j-size/2, i+13, k-size/2), useFixedBase=True)
 
-                print(f"Placing sphere at ({j-size/2}, {i+11}, {k-size/2}), test {iterations + 1}/{number_of_tests}")
+                print(f"Placing sphere at ({j-size/2}, {i+13}, {k-size/2}), test {iterations + 1}/{number_of_tests}")
                 p.stepSimulation()
 
                 viewMatrix1 = p.computeViewMatrixFromYawPitchRoll(
-                    cameraTargetPosition = [0.5,0.5,0
-                        ],
+                    cameraTargetPosition = [0.5,0.5,0],
                     distance = 0.1,
                     yaw = 0, 
                     pitch = 0,
@@ -57,15 +56,34 @@ def test_vision(number_of_tests=8):
                     roll = 0,
                     upAxisIndex = 2
                 )
-                cam_info = opencv.get_info_from_camera_image(endeffector_info=None, viewMatrix1=viewMatrix1, viewMatrix2=viewMatrix2)
+                viewMatrix3 = p.computeViewMatrixFromYawPitchRoll(
+                    cameraTargetPosition=[
+                        0.5,0.5,0.5
+                        ],
+                    distance = 0.1,
+                    yaw = 0, 
+                    pitch = 0,
+                    roll = 0,
+                    upAxisIndex = 2
+                )
+                viewMatrix4 = p.computeViewMatrixFromYawPitchRoll(
+                    cameraTargetPosition=[
+                        -0.5,0.5,0.5
+                        ],
+                    distance = 0.1,
+                    yaw = 0, 
+                    pitch = 0,
+                    roll = 0,
+                    upAxisIndex = 2
+                )
+                viewMatrices = [viewMatrix1, viewMatrix2, viewMatrix3, viewMatrix4]
+                cam_info = opencv.get_info_from_camera_image(endeffector_info=None, view_matrices=viewMatrices)
                 
                 last_target_position = None
                 last_q_solution, last_target_position,_,is_seeing = dodge.close_to_target(
                     cam_info[0],
                     cam_info[1],
                     cam_info[2],
-                    cam_info[3],
-                    cam_info[4],
                     None,
                     last_q_solution,
                     last_target_position,
@@ -78,15 +96,16 @@ def test_vision(number_of_tests=8):
                 else:
                     p.removeBody(r2d2_id)
                     print("last_target_position:", last_target_position)
+                    print("ActualTarget position:", np.array([j-size/2, i+13, k-size/2]))
                     can_see = is_seeing is False
                     print(f"Can see target: {can_see}")
                     print(f"is seeing target: {is_seeing}")
 
 
 
-                    error = np.linalg.norm(np.array(last_target_position.tolist()) - np.array([j-size/2, i+11, k-size/2])) if last_target_position is not None else None
+                    error = np.linalg.norm(np.array(last_target_position.tolist()) - np.array([j-size/2, i+13, k-size/2])) if last_target_position is not None else None
                     print(f"Error: {error:.4f}" if error is not None else "Error: None")
-                    distance = np.linalg.norm(np.array([j-size/2, i+11, k-size/2]) - np.array([0.5,0.5,0]))
+                    distance = np.linalg.norm(np.array([j-size/2, i+13, k-size/2]) - np.array([0.5,0.5,0]))
                     iterations += 1
                     if last_target_position is None:
                         can_see = False
@@ -102,7 +121,7 @@ def test_vision(number_of_tests=8):
                             error,  # Log the error 
                             distance,  # Log the distance 
                             can_see,  
-                            [j-size/2, i+11, k-size/2],
+                            [j-size/2, i+13, k-size/2],
                             successful_tests,
                             Failed_tests,
                         ]
