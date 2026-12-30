@@ -107,23 +107,8 @@ def sim():
                         lifeTime = 0.2,  # line will be visible for 0.1 seconds                
                         physicsClientId = 0
                     )
-
-                for i in range(7):
-                    actual_position = q_current[i]
-                    actual_velocity = qdot_current[i]
-
-                    desired_position = q_goal[i]
-
-                    log.log_joint(
-                        joint=i,
-                        desired_position=desired_position,
-                        actual_position=actual_position,
-                        actual_velocity=actual_velocity,
-                        additional_info=robot_controller.get_end_effector_state(arm_id)[0],  # Log the end effector position as additional info
-                        target_position=last_target_position.tolist() if last_target_position is not None else robot_controller.get_end_effector_state(arm_id)[0],  # Log the last known target position or the end effector position if no target is known
-                        end_time=5.0  # Stop logging after 100 seconds 
-                    )
-                trajectory.follow_trajectory(arm_id, traj)  
+                    
+                trajectory.follow_trajectory(arm_id, traj, last_target_position=last_target_position,log=log)  # follow the generated trajectory
 
                 # follow the generated trajectory
     finally:  

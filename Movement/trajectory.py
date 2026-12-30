@@ -2,6 +2,7 @@ import pybullet as p
 import numpy as np
 from time import time
 from  Movement import robot_controller
+from Utils import logger
 
 def generate_trajectory(q_start, q_goal, max_velocity, max_acceleration, dt=0.02):
     """
@@ -109,13 +110,16 @@ def generate_trajectory(q_start, q_goal, max_velocity, max_acceleration, dt=0.02
 
     return trajectory
 
-def follow_trajectory(arm_id, trajectory):
+def follow_trajectory(arm_id, trajectory, last_target_position=None, log=None):
     """
     Follows a given trajectory by commanding the robot's joints to move to the desired positions and velocities at each time step.
     Args:
         arm_id (int): The ID of the robot arm in the PyBullet simulation.
         trajectory (list): A list of dictionaries containing time, positions, velocities, and accelerations for each time step.
+        last_target_position (np.ndarray, optional): The last known target position for logging purposes. Defaults to None.
+        log (logger.Logger, optional): An instance of the Logger class for logging joint data. Defaults to None.
     """
+
     for sample in trajectory:
         
         # Extract the desired joint positions and velocities from the trajectory sample
@@ -131,6 +135,21 @@ def follow_trajectory(arm_id, trajectory):
             state = p.getJointState(arm_id, joint)
             qdot_current.append(state[1])  # joint velocity
             q_current.append(state[0])  # joint position
+
+            actual_position = q_current[joint]
+            actual_velocity = qdot_current[joint]
+
+            desired_position = q_desired[joint]
+
+            log.log_joint(
+                        joint=joint,
+                        desired_position=desired_position,
+                        actual_position=actual_position,
+                        actual_velocity=actual_velocity,
+                        additional_info=robot_controller.get_end_effector_state(arm_id)[0],  # Log the end effector position as additional info
+                        target_position=last_target_position.tolist() if last_target_position is not None else robot_controller.get_end_effector_state(arm_id)[0],  # Log the last known target position or the end effector position if no target is known
+                        end_time=5.0  # Stop logging after 100 seconds 
+                    )
         
         # Convert the current joint positions and velocities to numpy arrays
         q_current = np.array(q_current)

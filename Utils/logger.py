@@ -139,7 +139,9 @@ class RobotLogger:
         Closes the CSV file.
         """
         self.file.close()
+        
 class ResultsSaver:
+
     def save_results(self, results, filename="Tests/Results/results.json"):
         """
         Saves the test results to a JSON file.

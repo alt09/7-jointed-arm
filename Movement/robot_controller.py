@@ -6,57 +6,6 @@ import math
 import constants
 import numpy as np
 
-def set_joint_positions(joint_index, target_position, arm_id):
-    """
-    Sets the position of a specific joint in the robotic arm.
-    Args:
-        joint_index (int): The index of the joint to be set.
-        target_position (float): The target position for the joint in radians.
-        arm_id (int): The ID of the robotic arm in the PyBullet simulation.
-    """
-
-    p.setJointMotorControl2(
-        arm_id,
-        joint_index,
-        p.POSITION_CONTROL,
-        targetPosition=target_position, 
-        force=100
-    )
-
-def go_to(arm_id, num_joints, target_joint_positions):
-    """
-    NOTE: use go_to_PD instead of this function, it is more efficient and accurate
-
-    Moves the robotic arm to the specified joint positions.
-    Args:
-        arm_id (int): The ID of the robotic arm in the PyBullet simulation.
-        num_joints (int): The number of joints in the robotic arm (7).
-        target_joint_positions (list): A list of 7 target joint positions for the robotic arm.
-    """
-
-    for i in range(num_joints):
-
-        set_joint_positions(i, target_joint_positions[i], arm_id)
-
-def go_to_target(arm_id,target_position, target_orientation):
-    """
-    Moves the robotic arm to the specified target position.
-    Args:
-        arm_id (int): The ID of the robotic arm in the PyBullet simulation.
-        target_position (list): A list of 3 target coordinates [x, y, z] for the end effector.
-        target_orientation (list): A list of 4 target orientation values [x, y, z, w] for the end effector.
-    """
-
-    # Calculate the inverse kinematics to find the joint angles for the target position
-    target_joint_positions = kinematics.inverse_kinematics(
-        target_position = target_position,
-        target_orientation = target_orientation,
-        initial_q = get_current_joint_positions(arm_id)
-    )
-    # Move the arm to the target joint positions
-    if target_joint_positions is not None:
-        go_to_PD(arm_id, target_joint_positions)
-
 def get_end_effector_state(arm_id):
     """
     Returns the current position of the end effector of the robotic arm.
@@ -95,76 +44,6 @@ def auto_aim(target_3Dposition,view_matrices):
 
 
 
-def go_to_target_with_IK(viewMatrices, projectionMatrix, rgba_imgs, arm_id, last_q_solution):
-    """
-    Moves the robotic arm to a target position detected by the cameras using inverse kinematics.
-    Args:
-        viewMatrices (list): A list of view matrices for the cameras.
-        projectionMatrix (list): The projection matrix used for both cameras.
-        rgba_imgs (list): A list of RGBA images from the cameras.
-        arm_id (int): The ID of the robotic arm in the PyBullet simulation.
-        last_q_solution (list): The last known joint angles of the robotic arm.
-    Returns:
-        list: The updated joint angles of the robotic arm.
-    """
-
-    if opencv.target_3d_pose(
-        viewMatrices,
-        projectionMatrix,
-        rgba_imgs,
-        constants.Constants.Camera.DETECT_COLOR_MIN,
-        constants.Constants.Camera.DETECT_COLOR_MAX
-    ) is not None:
-
-        caminfo = opencv.target_3d_pose(
-            viewMatrices,
-            projectionMatrix,
-            rgba_imgs,
-            constants.Constants.Camera.DETECT_COLOR_MIN,
-            constants.Constants.Camera.DETECT_COLOR_MAX
-        )
-
-        if caminfo[1] < 0.05: # 0.05 is the triangulation error threshold, if the error is less than this value, we consider the target to be detected
-
-            pose = caminfo[0]
-            print("Target pose",pose)
-
-            yaw, pitch = auto_aim(pose,viewMatrices)
-            roll = np.radians(0)
-
-
-            target_orientation = utils.rpy_rotation(roll,pitch,yaw)
-
-            q_solution = kinematics.inverse_kinematics(
-                target_position = pose,
-                target_orientation = target_orientation,
-                initial_q = get_current_joint_positions(arm_id)
-            )
-
-            last_q_solution = q_solution
-
-            if q_solution is not None:
-                go_to_PD(arm_id, q_solution)
-                print("last known position:",kinematics.forward_kinematics(q_solution)[0][:3, 3])
-
-            return last_q_solution
-
-        else:
-
-            print("\nTriangulation error too high, not moving the arm.")
-    else:
-
-        if last_q_solution is not None:
-
-            q_solution = last_q_solution
-            print("No target detected, moving to last known position.")
-            go_to_PD(arm_id, q_solution)
-            print("last known position:",kinematics.forward_kinematics(q_solution)[0][:3, 3])
-
-        else:
-
-            print("No target detected and no last known position available.going to 0,0,0")
-            go_to_target(arm_id, [0, 0, 0], [0, 0, 0, 1])
 
 def stay(arm_id):
     """
