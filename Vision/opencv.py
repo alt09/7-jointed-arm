@@ -1,7 +1,6 @@
 import cv2
 import numpy as np
 import pybullet as p
-import math
 from Utils import utils
 import constants
 
@@ -179,9 +178,19 @@ def moments(rgba_img,lower_color,upper_color):
 
     bgr_img = cv2.cvtColor(rgba_img, cv2.COLOR_RGBA2BGR)
     hsv = cv2.cvtColor(bgr_img, cv2.COLOR_BGR2HSV)
-    mask = cv2.inRange(hsv, np.array(lower_color), np.array(upper_color))    
+    mask = cv2.inRange(hsv, np.array(lower_color), np.array(upper_color))
 
-    M = cv2.moments(mask)
+    contours, _ = cv2.findContours(
+        mask,
+        cv2.RETR_EXTERNAL,
+        cv2.CHAIN_APPROX_SIMPLE
+    )
+
+    for contour in contours:
+        if is_contour_fully_visible(contour, rgba_img):
+            M = cv2.moments(mask)
+        else:
+            M = None
 
     return M
 
@@ -243,10 +252,14 @@ def target_3d_pose(view_matrices,projectionMatrix,rgba_imgs,lower_color,upper_co
    
     for i in range(constants.Constants.Camera.NUMBER_OF_CAMERAS):
        
-       moments_list.append(moments(rgba_imgs[i], lower_color, upper_color))
+       moment = moments(rgba_imgs[i], lower_color, upper_color)
+       
+       if moment is not None:
+           
+           moments_list.append(moment)
 
     for i in range(len(moments_list)):   
-        
+
         if moments_list[i]["m00"] == 0:
     
             print(f"No object detected in camera {i+1}")
@@ -351,4 +364,21 @@ def multi_ray_least_squares(camera_positions, ray_directions):
     
     intersection_point = np.linalg.solve(A, b)
 
-    return intersection_point # Man pressing tab in vs code should be consider cheating I JUST TIPED THE NAME OF THE FUNCTION AND IT COMPLETED IT FOR ME
+    return intersection_point 
+
+def is_contour_fully_visible(contour, image):
+    """
+    Checks if a contour is fully visible within the bounds of an image.
+    Args:
+        contour (numpy.ndarray): The contour to check.
+        image (numpy.ndarray): The image in which to check the contour's visibility.
+    Returns:
+        bool: True if the contour is fully visible within the image bounds, False otherwise.
+    """
+    height, width = image.shape[:2]
+
+    x, y, w, h = cv2.boundingRect(contour)
+
+    r = x >= 0 and y >= 0 and x + w <= width and y + h <= height
+
+    return r

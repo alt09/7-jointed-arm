@@ -13,13 +13,13 @@
         "elapsed_time": 373.650029100012
     },
     "vision": {
-        "average_error": 0.043131075375401916,
-        "min_error": 0.0142176845468484,
-        "max_error": 0.0982629875168598,
+        "average_error": 0.038503908343370516,
+        "min_error": 0.0150525834215721,
+        "max_error": 0.0686119532793837,
         "seed": 56,
         "successful_tests": 125,
         "failed_tests": 0,
-        "elapsed_time": 62.995428000000175
+        "elapsed_time": 36.79362690000562
     },
     "trajectory": {
         "average_error": -0.00011712743243379612,
